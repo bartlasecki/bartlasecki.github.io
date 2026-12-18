@@ -21,13 +21,14 @@
     return '<li><a href="' + p[1] + '" target="_blank" rel="noopener" title="' + p[0] + '" aria-label="' + p[0] + '">' + p[2] + '</a></li>';
   }).join("");
 
-  var current = (location.pathname.split("/").pop() || "index.html");
+  // Clean addresses (/about, not /about.html). Old .html addresses still work, so match both.
+  var current = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
   function page(href, label) {
     return '<li><a href="' + href + '"' + (current === href ? ' aria-current="page"' : '') + '>' + label + '</a></li>';
   }
 
   footer.innerHTML =
-    '<ul class="footer-links">' + page("about.html", "About") + page("works.html", "Works") + page("contact.html", "Contact") + '</ul>' +
+    '<ul class="footer-links">' + page("/about", "About") + page("/works", "Works") + page("/contact", "Contact") + '</ul>' +
     '<hr class="footer-rule">' +
     '<ul class="footer-icons" aria-label="Listen and follow">' + icons + '</ul>' +
     '<hr class="footer-rule">' +

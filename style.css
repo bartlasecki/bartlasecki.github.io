@@ -672,7 +672,33 @@ html:has(.viewer[open]) { overflow: hidden; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- Footer (inner pages) ---------- */
+/* ---------- Page not found (404.html) ---------- */
+.notfound {
+  min-height: 78vh;
+  min-height: 78svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem var(--edge) 3rem;
+  text-align: center;
+}
+
+.notfound h1 {
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -.015em;
+}
+
+.notfound p {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+
+.notfound + .site-footer { margin-top: 0; }
+
+/* ---------- Footer (every page) ---------- */
 /* Centered footer, inspired by nilsfrahm.com:
    BL mark · page links · line · platform icons · line · copyright */
 .site-footer {
