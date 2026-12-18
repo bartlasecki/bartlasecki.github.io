@@ -1,0 +1,810 @@
+/* Bartosz Lasecki: shared styles for every page */
+
+:root {
+  --bg: #050506;
+  --text: #eceae6;
+  --soft: #b8b4ad;
+  --muted: #7d828b;
+  --edge: clamp(1.25rem, 4vw, 3.5rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Top navigation (all pages) ---------- */
+.site-nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3.2vw, 2.25rem) var(--edge);
+  animation: fade 1.4s .9s var(--ease) both;
+}
+
+.site-nav .home-link,
+.site-nav ul a {
+  font-size: .78rem;
+  font-weight: 400;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--soft);
+  text-shadow: 0 1px 14px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.5);
+  transition: color .25s ease;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-left: auto;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"] { color: var(--text); }
+
+.site-nav ul a { position: relative; padding: .4rem 0; }
+.site-nav ul a::after {
+  content: "";
+  position: absolute; left: 0; right: .32em; bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.site-nav ul a:hover::after,
+.site-nav ul a:focus-visible::after,
+.site-nav ul a[aria-current="page"]::after { transform: scaleX(1); }
+
+a:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
+
+/* ---------- Home: one full-screen photo ---------- */
+.home {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.home .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 45%;
+  z-index: -2;
+  animation: photo-in 2.2s var(--ease) both;
+}
+
+/* Darken the top (for the menu) and the bottom-left (for the name) */
+.home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(5,5,6,.6) 0%, rgba(5,5,6,0) 20%),
+    linear-gradient(to top, rgba(5,5,6,.94) 0%, rgba(5,5,6,.7) 22%, rgba(5,5,6,0) 55%),
+    linear-gradient(to right, rgba(5,5,6,.5) 0%, rgba(5,5,6,0) 50%);
+}
+
+.intro {
+  padding: 0 var(--edge) clamp(1.75rem, 5.5vh, 3.5rem);
+  animation: rise 1.4s .5s var(--ease) both;
+}
+
+.intro h1 {
+  font-weight: 300;
+  font-size: clamp(2.9rem, 8vw, 6.75rem);
+  line-height: .95;
+  letter-spacing: -.015em;
+  text-shadow: 0 2px 28px rgba(0,0,0,.45);
+  /* cancel the B's built-in side spacing so it lines up with the C below it */
+  margin-left: -.074em;
+}
+
+.role {
+  margin-top: clamp(.85rem, 1.6vw, 1.25rem);
+  font-size: clamp(.72rem, 1.1vw, .85rem);
+  font-weight: 400;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* The music/social icons live in the footer, just below the photo */
+.home + .site-footer { margin-top: 0; }
+
+/* ---------- Inner pages (About, etc.): photo on the left, text on the right ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.portrait {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 50%;
+  animation: photo-in 2.2s var(--ease) both;
+}
+
+/* Fade the photo into the page on the text side, darken the top for the menu */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5,5,6,.7) 0%, rgba(5,5,6,0) 22%),
+    linear-gradient(to right, rgba(5,5,6,0) 55%, var(--bg) 100%);
+}
+
+.split-content {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(7rem, 18vh, 10rem) var(--edge) clamp(4rem, 12vh, 7rem) clamp(1.5rem, 4vw, 4.5rem);
+}
+
+/* the photo/text pages already end with space, so the footer follows right after */
+.split + .site-footer { margin-top: 0; }
+
+.page-title { animation: rise 1.4s .3s var(--ease) both; }
+
+/* Round letters (C, O) carry a little built-in side space; pull them onto the text edge */
+.page-title h1.optical-c { margin-left: -.037em; }
+
+.page-title h1 {
+  font-weight: 300;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.015em;
+}
+
+.prose {
+  max-width: 40rem;
+  margin-top: clamp(2rem, 5vh, 3rem);
+  animation: rise 1.4s .55s var(--ease) both;
+}
+
+.prose p {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.85;
+  color: var(--soft);
+}
+
+.prose p + p { margin-top: 1.6em; }
+
+.prose .lead {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.prose .title { color: var(--text); font-weight: 400; letter-spacing: .02em; white-space: nowrap; }
+
+/* About page: keep the face in frame when the column is cropped */
+/* About page: photo takes half the screen. On normal laptop/desktop screens that makes the
+   full-height column roughly 4:5, so the wide photo fills the window without zooming in too far. */
+.split--half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+/* Keep the face centred in the photo column on any screen shape.
+   The photo is 3:2 and fills the column's height, so it is shown 1.5 x (window height) wide.
+   The face sits at 64% of the photo's width, so we slide the photo left by
+   (64% of 1.5 x height) minus (half the column, i.e. a quarter of the window width),
+   never so far that an edge of the column is left empty. */
+.portrait--headshot img {
+  object-position: clamp(calc(50vw - 150vh), calc(25vw - 96vh), 0px) 40%;
+  object-position: clamp(calc(50vw - 150svh), calc(25vw - 96svh), 0px) 40%;
+}
+
+/* softer fade on the text side so it doesn't darken the side of the head (or the synth) */
+.portrait--headshot::after,
+.portrait--studio::after,
+.portrait--score::after {
+  background:
+    linear-gradient(to bottom, rgba(5,5,6,.7) 0%, rgba(5,5,6,0) 22%),
+    linear-gradient(to right, rgba(5,5,6,0) 72%, var(--bg) 100%);
+}
+
+/* ---------- Contact page ---------- */
+/* Studio photo (3:2): keep Bartosz and the modular synth in frame on any screen shape.
+   Same idea as the About photo: the photo is 1.5 x (window height) wide, the column is
+   5/12 of the window. The point between face and synth sits at 46% of the photo's width,
+   so slide the photo until that point is in the middle of the column (never leaving a gap).
+   On tall, narrow columns it never slides past 29% of the photo, so the back of the head stays in. */
+.portrait--studio img {
+  object-position: min(0px, max(calc(41.667vw - 150vh), -43.5vh, calc(20.833vw - 69vh))) 35%;
+  object-position: min(0px, max(calc(41.667vw - 150svh), -43.5svh, calc(20.833vw - 69svh))) 35%;
+}
+
+/* Score photo (2000 x 1531, so 1.306 x the window height wide): centre the column on the
+   hands and score (52% across), but on tall, narrow columns keep the photo's 70% line
+   inside the frame so the whole head stays in. */
+.portrait--score img {
+  object-position: min(0px, calc(41.667vw - 91.44vh), max(calc(41.667vw - 130.63vh), calc(20.833vw - 67.93vh))) 30%;
+  object-position: min(0px, calc(41.667vw - 91.44svh), max(calc(41.667vw - 130.63svh), calc(20.833vw - 67.93svh))) 30%;
+}
+
+/* One row per kind of inquiry: label on the left, details on the right */
+.contact-list {
+  max-width: 40rem;
+  margin-top: clamp(2.25rem, 6vh, 3.5rem);
+  border-bottom: 1px solid rgba(236, 234, 230, .12);
+  animation: rise 1.4s .55s var(--ease) both;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 2fr) 3fr;
+  gap: 1rem 2rem;
+  padding: clamp(1.35rem, 3vh, 1.85rem) 0;
+  border-top: 1px solid rgba(236, 234, 230, .12);
+}
+
+.contact-row h2 {
+  padding-top: .3rem;
+  font-size: .74rem;
+  font-weight: 400;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-row .who {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* the email address itself, underlined; click opens a new email */
+.email-link {
+  display: inline-block;
+  margin-top: .45rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 234, 230, .3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  transition: color .25s ease, text-decoration-color .25s ease;
+}
+
+.email-link:hover,
+.email-link:focus-visible { color: var(--text); text-decoration-color: var(--text); }
+
+@media (max-width: 560px) {
+  .contact-row { grid-template-columns: 1fr; gap: .6rem; }
+  .contact-row h2 { padding-top: 0; }
+}
+
+/* ---------- Works page ---------- */
+html { scroll-behavior: smooth; }
+
+/* same side margins as the menu, so "Works" lines up under "Bartosz Lasecki";
+   capped on very wide screens */
+.works {
+  width: min(100% - 2 * var(--edge), 1440px);
+  margin: 0 auto;
+  padding-top: clamp(7rem, 18vh, 10rem);
+}
+
+.works-head h1 { margin-left: -.01em; }
+
+/* little row of jump links under the title */
+.works-index ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem clamp(1.1rem, 2.4vw, 2rem);
+  margin-top: clamp(1.25rem, 3vh, 1.75rem);
+  animation: rise 1.4s .45s var(--ease) both;
+}
+
+.works-index a {
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color .25s ease;
+}
+
+.works-index a:hover,
+.works-index a:focus-visible { color: var(--text); }
+
+section[id] { scroll-margin-top: 2rem; }
+
+/* Phones: the links don't fit on one line, so instead of wrapping they become one row
+   you can swipe sideways. The row sticks to the top of the screen while you scroll,
+   gets a dark see-through background, and underlines the section you're in
+   (like the main menu does for the current page). Fades show there's more to swipe to. */
+@media (max-width: 640px) {
+  .works-index {
+    --fade-l: 0px;
+    --fade-r: 0px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: clamp(.75rem, 2vh, 1.25rem) calc(-1 * var(--edge)) 0;
+    background: rgba(5, 5, 6, .88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease;
+  }
+
+  .works-index.is-stuck { border-bottom-color: rgba(236, 234, 230, .1); }
+
+  .works-index ul {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0;
+    padding: 1.05rem var(--edge) .9rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  }
+
+  .works-index ul::-webkit-scrollbar { display: none; }
+  .works-index li { flex: none; }
+
+  .works-index a {
+    position: relative;
+    display: inline-block;
+    padding: .35rem 0;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    white-space: nowrap;
+  }
+
+  .works-index a::after {
+    content: "";
+    position: absolute; left: 0; right: .18em; bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s var(--ease);
+  }
+
+  .works-index a.is-active { color: var(--text); }
+  .works-index a.is-active::after { transform: scaleX(1); }
+
+  /* jumping to a section stops just below the sticky row, not under it */
+  section[id] { scroll-margin-top: 4.25rem; }
+}
+
+/* Solo Works: the album as a big cover + text, the singles grid right under it */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.featured + .grid { margin-top: clamp(3.5rem, 8vh, 5.5rem); }
+
+.featured-cover {
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
+}
+
+.featured-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .8s var(--ease);
+}
+
+.featured-cover:hover img,
+.featured-cover:focus-visible img { transform: scale(1.03); }
+
+.featured-title {
+  margin-top: .9rem;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 3.6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  overflow-wrap: break-word;
+}
+
+.featured-blurb {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--soft);
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 2rem;
+  padding: .95rem 1.6rem;
+  border: 1px solid rgba(236, 234, 230, .35);
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 400;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.pill-link:hover,
+.pill-link:focus-visible { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* Section headings: thin rule with the title under it */
+.works-section { margin-top: clamp(4.5rem, 12vh, 8rem); }
+.works-index + .works-section { margin-top: clamp(3rem, 8vh, 5rem); }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  margin-bottom: clamp(1.75rem, 4vh, 2.5rem);
+  border-top: 1px solid rgba(236, 234, 230, .12);
+}
+
+.section-head h2 {
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: -.01em;
+}
+
+/* Grids */
+.grid {
+  list-style: none;
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1rem, 2.2vw, 1.75rem);
+}
+
+/* fixed column counts so rows come out even: 6 singles = 2 rows of 3, 5 posters = 1 row */
+.grid--covers  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--posters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid--videos  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 1000px) {
+  .grid--posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--videos  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .grid--covers,
+  .grid--posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--videos  { grid-template-columns: 1fr; }
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0f1014;
+}
+
+.card-media--video  { aspect-ratio: 16 / 9; }
+.card-media--poster { aspect-ratio: 7 / 10; }
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease), opacity .4s ease;
+}
+
+.card-media--contain img { object-fit: contain; }
+
+.card:hover .card-media img,
+.card:focus-visible .card-media img { transform: scale(1.045); }
+
+/* "Listen ↗" / "IMDb ↗" label that appears on hover */
+.card-action {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 2.5rem .9rem .8rem;
+  font-size: .7rem;
+  font-weight: 400;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .35s ease, transform .35s var(--ease);
+}
+
+.card:hover .card-action,
+.card:focus-visible .card-action { opacity: 1; transform: none; }
+
+/* play button on video thumbnails */
+.play {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 68px; height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .6);
+  background: rgba(5, 5, 6, .35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: transform .35s var(--ease), background-color .35s ease, border-color .35s ease;
+}
+
+.play::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  margin: -9px 0 0 -5px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.card:hover .play,
+.card:focus-visible .play { transform: scale(1.08); background: rgba(255, 255, 255, .14); border-color: #fff; }
+
+.card-title {
+  display: block;
+  margin-top: .95rem;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.card-meta {
+  display: block;
+  margin-top: .3rem;
+  font-size: .7rem;
+  font-weight: 400;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Sections fade in as you scroll (only when JavaScript is on) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Pop-up video player ---------- */
+.viewer {
+  width: 100vw; height: 100vh;
+  max-width: 100vw; max-height: 100vh;
+  margin: 0; padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: rgba(5, 5, 6, .94); }
+html:has(.viewer[open]) { overflow: hidden; }
+
+.viewer-body iframe {
+  display: block;
+  width: min(92vw, 150vh);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .8);
+}
+
+.viewer-close {
+  position: fixed;
+  top: clamp(.75rem, 2vw, 1.5rem);
+  right: clamp(.75rem, 2vw, 1.5rem);
+  z-index: 2;
+  width: 48px; height: 48px;
+  border: 1px solid rgba(236, 234, 230, .3);
+  border-radius: 50%;
+  background: rgba(5, 5, 6, .6);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.viewer-close:hover,
+.viewer-close:focus-visible { border-color: var(--text); background: rgba(255, 255, 255, .08); }
+
+@media (max-width: 760px) {
+  .featured { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Footer (inner pages) ---------- */
+/* Centered footer, inspired by nilsfrahm.com:
+   BL mark · page links · line · platform icons · line · copyright */
+.site-footer {
+  margin-top: clamp(5rem, 14vh, 8rem);
+  padding: clamp(3rem, 8vh, 4.5rem) 1.25rem clamp(2.5rem, 6vh, 3.5rem);
+  border-top: 1px solid rgba(236, 234, 230, .08);
+  text-align: center;
+  color: var(--muted);
+}
+
+.site-footer a { text-decoration: none; }
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1.25rem, 3vw, 2rem);
+}
+
+.footer-links a {
+  font-size: .7rem;
+  font-weight: 400;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .25s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible,
+.footer-links a[aria-current="page"] { color: var(--text); }
+
+.footer-rule {
+  width: min(420px, 100%);
+  height: 0;
+  margin: 1.6rem auto;
+  border: 0;
+  border-top: 1px solid rgba(236, 234, 230, .12);
+}
+
+.footer-icons {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.footer-icons a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color .25s ease, background-color .25s ease;
+}
+
+.footer-icons a:hover,
+.footer-icons a:focus-visible { color: var(--text); background: rgba(255, 255, 255, .06); }
+
+.footer-icons svg { width: 17px; height: 17px; fill: currentColor; }
+
+.footer-copy {
+  font-size: .74rem;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+
+@media (max-width: 400px) {
+  .footer-icons { gap: 0; }
+  /* 9 x 35px fits on one row even on 360px-wide phones */
+  .footer-icons a { width: 35px; height: 35px; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes photo-in {
+  from { opacity: 0; transform: scale(1.04); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Tablets and phones: photo on top, text below ---------- */
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .portrait { position: relative; height: 62vh; height: 62svh; }
+  /* phones: a square frame shows more of the About photo */
+  .portrait--headshot { height: auto; aspect-ratio: 1 / 1; max-height: none; }
+  /* square frame: 92% puts the face (64% across the photo) in the middle */
+  .portrait--headshot img { object-position: 92% 40%; }
+  /* full-width frame, 62% of the screen tall: photo is 1.5 x 62 = 93% of the screen height wide */
+  .portrait--studio img {
+    object-position: min(0px, max(calc(100vw - 93vh), -26.97vh, calc(50vw - 42.78vh))) 35%;
+    object-position: min(0px, max(calc(100vw - 93svh), -26.97svh, calc(50vw - 42.78svh))) 35%;
+  }
+  /* score photo: 1.306 x 62 = 81% of the screen height wide */
+  .portrait--score img {
+    object-position: min(0px, calc(100vw - 56.7vh), max(calc(100vw - 81vh), calc(50vw - 42.12vh))) 30%;
+    object-position: min(0px, calc(100vw - 56.7svh), max(calc(100vw - 81svh), calc(50vw - 42.12svh))) 30%;
+  }
+  .portrait::after {
+    background:
+      linear-gradient(to bottom, rgba(5,5,6,.7) 0%, rgba(5,5,6,0) 25%),
+      linear-gradient(to top, var(--bg) 0%, rgba(5,5,6,0) 45%);
+  }
+  .split-content { padding: 0 var(--edge) 4rem; margin-top: -4.5rem; position: relative; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+  .site-nav .home-link,
+  .site-nav ul a { font-size: .68rem; letter-spacing: .2em; }
+  .site-nav ul { gap: 1.1rem; }
+
+  /* a little more shade behind the menu on small screens */
+  .home::after {
+    background:
+      linear-gradient(to bottom, rgba(5,5,6,.75) 0%, rgba(5,5,6,0) 24%),
+      linear-gradient(to top, rgba(5,5,6,.94) 0%, rgba(5,5,6,.7) 22%, rgba(5,5,6,0) 55%),
+      linear-gradient(to right, rgba(5,5,6,.5) 0%, rgba(5,5,6,0) 50%);
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Bartosz Lasecki</title>
+  <meta name="description" content="Contact Bartosz Lasecki for general inquiries, film, TV and licensing, or All About That Records.">
+  <meta name="theme-color" content="#050506">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050506'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='300' fill='%23eceae6'%3EBL%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=25">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="home-link" href="index.html">Bartosz Lasecki</a>
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="split">
+    <div class="portrait portrait--score">
+      <img src="images/contact-score.jpg" alt="Bartosz Lasecki writing on a score at a mixing console" width="2000" height="1531">
+    </div>
+
+    <div class="split-content">
+      <header class="page-title">
+        <h1 class="optical-c">Contact</h1>
+      </header>
+
+      <!-- One row per kind of inquiry, each showing its email address (like wearewalker.com/contact).
+           Clicking an address opens a new email to it.
+           To change an address, edit data-user (before the @) and data-domain (after the @).
+           The address is put together by the script at the bottom, so it isn't sitting in the
+           page's code for spam bots to collect, but visitors see and click it as normal. -->
+      <main class="contact-list">
+        <section class="contact-row">
+          <h2>General</h2>
+          <div>
+            <p class="who">Bartosz Lasecki</p>
+            <a class="email-link" data-user="bartlasecki" data-domain="gmail.com"></a>
+          </div>
+        </section>
+
+        <section class="contact-row">
+          <h2>Film, TV &amp; Licensing</h2>
+          <div>
+            <p class="who">Scoring, sync and licensing requests</p>
+            <a class="email-link" data-user="allaboutthatpublishing" data-domain="gmail.com"></a>
+          </div>
+        </section>
+
+        <section class="contact-row">
+          <h2>Record Label</h2>
+          <div>
+            <p class="who">All About That Records</p>
+            <a class="email-link" data-user="allaboutthatrecords" data-domain="gmail.com"></a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- footer content comes from footer.js (shared by all pages) -->
+  <footer class="site-footer" id="site-footer">
+    <p class="footer-copy">&copy; Bartosz Lasecki</p>
+  </footer>
+  <script src="footer.js?v=3"></script>
+
+  <script>
+    // Put each address together and make it a link that opens a new email.
+    // (The <wbr> lets a long address wrap at the @ on narrow screens.)
+    document.querySelectorAll(".email-link").forEach((link) => {
+      const user = link.dataset.user;
+      const domain = link.dataset.domain;
+      link.href = "mailto:" + user + "@" + domain;
+      link.replaceChildren(user, document.createElement("wbr"), "@" + domain);
+    });
+  </script>
+</body>
+</html>
