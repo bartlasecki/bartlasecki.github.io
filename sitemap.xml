@@ -3,17 +3,17 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bartoszlasecki.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/bartosz.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bartoszlasecki.com/about</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/about.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bartoszlasecki.com/works</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/works/release-android-among-the-clouds.jpg</image:loc></image:image>
   </url>
   <url>
