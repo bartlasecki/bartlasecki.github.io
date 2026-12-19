@@ -88,10 +88,12 @@ a { color: inherit; }
 .site-nav .nav-social a::after { display: none; }
 .site-nav .nav-social svg { display: block; width: 15px; height: 15px; fill: currentColor; }
 
-/* The footer copy of Instagram/Facebook is for phones only (see the media query below) */
+/* Phones: About/Works/Contact have no room beside the menu, so there Instagram/Facebook
+   move to the end of the footer row instead (footer.js puts a copy there). The home page
+   keeps them at the top. */
 .footer-icons .footer-social { display: none; }
 @media (max-width: 560px) {
-  .site-nav .nav-social--beside-name { display: none; }
+  .site-nav .nav-social--not-on-phones { display: none; }
   .footer-icons .footer-social { display: list-item; }
 }
 
@@ -793,8 +795,12 @@ html:has(.viewer[open]) { overflow: hidden; }
   color: var(--muted);
 }
 
-@media (max-width: 400px) {
+/* Phones show 9 icons (7 streaming + Instagram, Facebook): keep them on one row */
+@media (max-width: 560px) {
   .footer-icons { gap: 0; }
+  .footer-icons a { width: 38px; height: 38px; }
+}
+@media (max-width: 400px) {
   /* 9 x 35px fits on one row even on 360px-wide phones */
   .footer-icons a { width: 35px; height: 35px; }
 }

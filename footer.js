@@ -1,6 +1,8 @@
 /* Shared by every page (Home, About, Works, Contact). It holds the only copy of the icons:
    - streaming links (Spotify ... Deezer) go in the footer
    - social links (Instagram, Facebook) go beside the top menu
+     (on phones, About/Works/Contact have no room up there, so they go at the end of the
+     footer row instead; the home page keeps them at the top)
    To change a link, edit the lists below (name, address, icon). */
 (function () {
   var platforms = [
@@ -26,11 +28,12 @@
 
   // Instagram and Facebook beside the top menu
   var nav = document.querySelector(".site-nav");
+  // On phones only the home page has room for them up there (the other pages have the name
+  // on the left), so on About/Works/Contact phones get them at the end of the footer row.
+  var roomOnPhones = !!nav && !nav.querySelector(".home-link");
   if (nav) {
     var follow = document.createElement("ul");
-    // On phones there's no room beside the name on About/Works/Contact, so there the icons
-    // move down to the footer instead (see style.css).
-    follow.className = "nav-social" + (nav.querySelector(".home-link") ? " nav-social--beside-name" : "");
+    follow.className = "nav-social" + (roomOnPhones ? "" : " nav-social--not-on-phones");
     follow.setAttribute("aria-label", "Follow");
     follow.innerHTML = iconList(social);
     nav.appendChild(follow);
@@ -38,8 +41,8 @@
 
   var footer = document.getElementById("site-footer");
   if (!footer) return;
-  var icons = iconList(listen) +
-    iconList(social).replace(/<li>/g, '<li class="footer-social">'); // shown on phones only
+  var icons = iconList(listen) + (roomOnPhones ? "" :
+    iconList(social).replace(/<li>/g, '<li class="footer-social">')); // shown on phones only
 
   // Clean addresses (/about, not /about.html). Old .html addresses still work, so match both.
   var current = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
