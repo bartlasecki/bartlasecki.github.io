@@ -27,10 +27,13 @@
     return '<li><a href="' + href + '"' + (current === href ? ' aria-current="page"' : '') + '>' + label + '</a></li>';
   }
 
+  // data-nosnippet keeps the footer (links, copyright) out of Google's search-result text.
   footer.innerHTML =
+    '<div data-nosnippet>' +
     '<ul class="footer-links">' + page("/about", "About") + page("/works", "Works") + page("/contact", "Contact") + '</ul>' +
     '<hr class="footer-rule">' +
     '<ul class="footer-icons" aria-label="Listen and follow">' + icons + '</ul>' +
     '<hr class="footer-rule">' +
-    '<p class="footer-copy">&copy; ' + new Date().getFullYear() + ' Bartosz Lasecki. All rights reserved.</p>';
+    '<p class="footer-copy">&copy; ' + new Date().getFullYear() + ' Bartosz Lasecki. All rights reserved.</p>' +
+    '</div>';
 })();

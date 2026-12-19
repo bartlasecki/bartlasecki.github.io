@@ -140,6 +140,10 @@ a:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
 /* The music/social icons live in the footer, just below the photo */
 .home + .site-footer { margin-top: 0; }
 
+/* Wrapper that only tells Google "don't quote this in search results";
+   display: contents makes it invisible to the layout */
+.nosnippet { display: contents; }
+
 /* ---------- Inner pages (About, etc.): photo on the left, text on the right ---------- */
 .split {
   display: grid;
