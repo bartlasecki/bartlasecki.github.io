@@ -529,6 +529,15 @@ section[id] { scroll-margin-top: 2rem; }
 .pill-link:hover,
 .pill-link:focus-visible { background: var(--text); border-color: var(--text); color: var(--bg); }
 
+/* Listen + Buy side by side under the album text */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+.pill-row .pill-link { margin-top: 0; }
+
 /* Section headings: thin rule with the title under it */
 .works-section { margin-top: clamp(4.5rem, 12vh, 8rem); }
 .works-index + .works-section { margin-top: clamp(3rem, 8vh, 5rem); }
@@ -666,6 +675,27 @@ section[id] { scroll-margin-top: 2rem; }
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* "Listen ↗  Buy ↗" under each single */
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  margin-top: .85rem;
+}
+.card-links a {
+  padding-bottom: .3rem;
+  border-bottom: 1px solid rgba(236, 234, 230, .25);
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--soft);
+  transition: color .25s ease, border-color .25s ease;
+}
+.card-links a:hover,
+.card-links a:focus-visible { color: var(--text); border-color: var(--text); }
 
 /* Sections fade in as you scroll (only when JavaScript is on) */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--ease); }
