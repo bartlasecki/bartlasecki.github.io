@@ -1,0 +1,4 @@
+# GitHub Pages builds this site with Jekyll, which skips folders whose names start with a dot.
+# This line tells it to publish /.well-known/ too (it holds tdmrep.json, the machine-readable
+# "rights reserved for text and data mining" notice that goes with /ai-statement).
+include: [".well-known"]

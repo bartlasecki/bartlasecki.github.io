@@ -779,6 +779,34 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 .notfound + .site-footer { margin-top: 0; }
 
+/* ---------- AI Statement (ai-statement.html) ---------- */
+/* One text column, like the Works page, with the long title a little smaller than the one-word ones */
+.statement {
+  width: min(100% - 2 * var(--edge), 1440px);
+  margin: 0 auto;
+  padding-top: clamp(7rem, 18vh, 10rem);
+}
+
+.statement .page-title h1 {
+  max-width: 14em;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.08;
+  text-wrap: balance; /* on phones: "Statement on AI / and my music", not one word alone on line 2 */
+}
+
+/* links inside running text (the licensing email) */
+.prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 234, 230, .3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: text-decoration-color .25s ease;
+}
+
+.prose a:hover,
+.prose a:focus-visible { text-decoration-color: var(--text); }
+
 /* ---------- Footer (every page) ---------- */
 /* Centered footer, inspired by nilsfrahm.com:
    BL mark · page links · line · platform icons · line · copyright */
@@ -849,6 +877,25 @@ html:has(.viewer[open]) { overflow: hidden; }
   letter-spacing: .05em;
   color: var(--muted);
 }
+
+/* "AI Statement" link under the copyright line */
+.footer-legal {
+  margin-top: .7rem;
+  font-size: .74rem;
+  letter-spacing: .05em;
+}
+
+.footer-legal a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 130, 139, .4);
+  text-underline-offset: .2em;
+  transition: color .25s ease, text-decoration-color .25s ease;
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible,
+.footer-legal a[aria-current="page"] { color: var(--text); text-decoration-color: var(--text); }
 
 /* Phones show 9 icons (7 streaming + Instagram, Facebook): keep them on one row */
 @media (max-width: 560px) {

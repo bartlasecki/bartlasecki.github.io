@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Statement | Bartosz Lasecki</title>
+  <meta name="description" content="Bartosz Lasecki’s music is composed, arranged and produced by people, with no generative AI. All rights are reserved against AI training without permission.">
+  <link rel="canonical" href="https://bartoszlasecki.com/ai-statement">
+  <meta name="theme-color" content="#050506">
+  <!-- AI training: rights reserved (machine-readable, see /ai-statement and /.well-known/tdmrep.json) -->
+  <meta name="tdm-reservation" content="1">
+  <meta name="tdm-policy" content="https://bartoszlasecki.com/ai-statement">
+
+  <!-- Link previews (iMessage, Instagram, Facebook, X, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bartosz Lasecki">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Statement on AI and my music — Bartosz Lasecki">
+  <meta property="og:description" content="Composed, arranged and produced by people. No generative AI was used, and my music may not be used to train AI without my permission.">
+  <meta property="og:url" content="https://bartoszlasecki.com/ai-statement">
+  <meta property="og:image" content="https://bartoszlasecki.com/images/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bartosz Lasecki in his studio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://bartoszlasecki.com/ai-statement",
+    "name": "Statement on AI and my music",
+    "author": { "@id": "https://bartoszlasecki.com/#person", "@type": "Person", "name": "Bartosz Lasecki" }
+  }
+  </script>
+
+  <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="style.css?v=32">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="home-link" href="/">Bartosz Lasecki</a>
+    <ul>
+      <li><a href="/about">About</a></li>
+      <li><a href="/works">Works</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Linked from "AI Statement" at the bottom of every page (footer.js) -->
+  <main class="statement">
+    <header class="page-title">
+      <h1>Statement on AI and my music</h1>
+    </header>
+
+    <div class="prose">
+      <p class="lead">Composed, arranged and produced by people. No generative AI was used to write, arrange or perform any part of this music, and it may not be used to train AI without my permission.</p>
+
+      <p>I think AI is going to change the world in fundamental ways, and I’m not against that. I’m genuinely excited about what it could do for medicine and science. But art and music are more intimate. They come from people, and they carry something of the people who made them.</p>
+
+      <p>I make music with real people as much as I can, alongside everything from Soviet synthesizers to software. I’m happy to use tools that save time, but I don’t use AI music generators and never have. Everything I’ve released was made by people, start to finish. And my records are rarely just me: they carry the playing of musicians I hire, the work of the engineers who record and mix them, and years of my own writing.</p>
+
+      <p>What I’m against is taking people’s music to train AI models without asking, crediting or paying them. If an AI company wants to train on my work, it needs my permission and a license first, with fair pay and clear terms for everyone whose work is in it. And I believe that if you have something to say, it will still come through, AI or not.</p>
+
+      <p>So, to be clear: all rights in my work are reserved. That covers every sound recording, composition, music video, artwork, photograph, text, data and metadata I own or control, released now or in the future, wherever it can be found.</p>
+
+      <p>Nobody may use any of it, by automated means or otherwise, to train, develop, fine-tune, test or commercialize artificial intelligence or machine learning systems, or for text and data mining, scraping, crawling, copying, ripping or making extracts or derivatives for those purposes, without my explicit written permission, given in advance for that specific use. Permission to distribute or license my music for any other purpose does not extend to AI use. Any such use without that permission, past or future, is not authorized.</p>
+
+      <p>In the European Union, this is an express reservation of rights under Article&nbsp;4(3) of Directive (EU) 2019/790 on copyright in the Digital Single Market. In the United States, I reserve all exclusive rights under the Copyright Act (17&nbsp;U.S.C. §&nbsp;106), and making my work available online grants no license for AI use. The same reservation applies under any similar law in other countries.</p>
+
+      <!-- The address is put together by the script at the bottom (same light spam guard as the
+           Contact page). To change it, edit data-user (before the @) and data-domain (after it). -->
+      <p>For licensing requests, email <a class="js-email" data-user="bartlasecki" data-domain="gmail.com"></a></p>
+    </div>
+  </main>
+
+  <!-- footer content comes from footer.js (shared by all pages) -->
+  <footer class="site-footer" id="site-footer">
+    <p class="footer-copy">&copy; Bartosz Lasecki</p>
+  </footer>
+  <script src="footer.js?v=8"></script>
+
+  <script>
+    document.querySelectorAll(".js-email").forEach((link) => {
+      const user = link.dataset.user;
+      const domain = link.dataset.domain;
+      link.href = "mailto:" + user + "@" + domain;
+      link.replaceChildren(user, document.createElement("wbr"), "@" + domain);
+    });
+  </script>
+</body>
+</html>
