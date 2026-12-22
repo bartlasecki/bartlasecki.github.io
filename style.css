@@ -534,7 +534,6 @@ section[id] { scroll-margin-top: 2rem; }
 /* The album's CD, under the buttons */
 .featured-cd { max-width: 32rem; margin-top: 2rem; }
 .featured-cd > p:first-child { font-size: 1rem; line-height: 1.7; color: var(--soft); }
-.featured-cd .card-links { margin-top: .75rem; }
 
 /* Listen + Buy side by side under the album text */
 .pill-row {
