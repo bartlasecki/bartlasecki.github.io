@@ -1,4 +1,4 @@
-/* Shared by every page (Home, About, Works, Contact). It holds the only copy of the icons:
+/* Shared by every page. It holds the mailing list signup and the only copy of the icons:
    - streaming links (Spotify ... Deezer) go in the footer
    - social links (Instagram, Facebook) go beside the top menu
      (on phones, About/Works/Contact have no room up there, so they go at the end of the
@@ -52,9 +52,23 @@
     return '<li><a href="' + href + '"' + (current === href ? ' aria-current="page"' : '') + '>' + label + '</a></li>';
   }
 
+  // Mailing list signup. The address goes straight to the "Website mailing list" form in Kit
+  // (kit.com > Landing pages & forms). Nothing is loaded from Kit and nothing is sent
+  // until someone presses the arrow.
+  var signup =
+    '<form class="signup" action="https://app.kit.com/forms/10369277/subscriptions" method="post" aria-label="Mailing list">' +
+    '<p class="signup-title">New music and concerts, by email</p>' +
+    '<div class="signup-row">' +
+    '<input type="email" name="email_address" placeholder="Your email" aria-label="Your email address" autocomplete="email" autocapitalize="off" spellcheck="false" required>' +
+    '<button type="submit" title="Sign up" aria-label="Sign up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14.5 5.5 21 12l-6.5 6.5"/></svg></button>' +
+    '</div>' +
+    '<p class="signup-message" role="status"></p>' +
+    '</form>';
+
   // data-nosnippet keeps the footer (links, copyright) out of Google's search-result text.
   footer.innerHTML =
     '<div data-nosnippet>' +
+    signup +
     '<ul class="footer-links">' + page("/about", "About") + page("/works", "Works") + page("/contact", "Contact") + '</ul>' +
     '<hr class="footer-rule">' +
     '<ul class="footer-icons" aria-label="Listen">' + icons + '</ul>' +
@@ -62,4 +76,32 @@
     '<p class="footer-copy">&copy; ' + new Date().getFullYear() + ' Bartosz Lasecki. All rights reserved.</p>' +
     '<p class="footer-legal">' + (page("/ai-statement", "AI Statement") + page("/privacy", "Privacy &amp; Legal")).replace(/<\/?li>/g, "") + '</p>' +
     '</div>';
+
+  // Send the signup in the background, so people stay on the page and see the answer there.
+  var form = footer.querySelector(".signup");
+  var button = form.querySelector("button");
+  var message = form.querySelector(".signup-message");
+
+  function answer(text, done) {
+    message.textContent = text;
+    form.classList.toggle("is-done", !!done);
+    button.disabled = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    message.textContent = "";
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        // Kit sometimes wants to check that a person is signing up: that happens on its own page
+        var next = data.status === "quarantined" ? data.url : data.consent && data.consent.enabled && data.consent.url;
+        if (next) { location.href = next; return; }
+        if (data.status === "success") answer("Almost done. Check your inbox and click the link to confirm.", true);
+        else if (data.errors && (data.errors.fields || []).indexOf("email_address") > -1) answer("That email address doesn’t look right. Please check it.");
+        else answer("That didn’t work. Please try again in a moment.");
+      })
+      .catch(function () { form.submit(); }); // couldn't reach Kit from here: open Kit's own page instead
+  });
 })();
