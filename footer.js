@@ -29,12 +29,12 @@
   stats.setAttribute("data-before-send", "umamiCleanAddress");
   document.head.appendChild(stats);
 
-  function count(name) {
-    if (window.umami && window.umami.track) window.umami.track(name.slice(0, 50));
+  function count(name, details) {
+    if (window.umami && window.umami.track) window.umami.track(name.slice(0, 50), details);
   }
 
-  // Count clicks on links that leave the site, e.g. "Listen: Wave", "Buy: Wave", "Video: Wave",
-  // "IMDb: Americano", "Icon: Spotify", "Email: General".
+  // Count clicks on links that leave the site, e.g. "Play: Spotify" and "Buy: Bandcamp" (with the
+  // release's name attached), "Video: Wave", "IMDb: Americano", "Icon: Spotify", "Email: General".
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
@@ -43,11 +43,12 @@
     var kind = a.dataset.video ? "Video" :
       a.protocol === "mailto:" ? "Email" :
       a.closest(".footer-icons, .nav-social") ? "Icon" :
-      /hypeddit\.com$/.test(a.hostname) ? "Listen" :
-      /bandcamp\.com$/.test(a.hostname) ? "Buy" :
+      /bandcamp\.com$/.test(a.hostname) || a.closest(".listen-links--buy") ? "Buy" :
+      a.dataset.platform ? "Play" :
       /imdb\.com$/.test(a.hostname) ? "IMDb" : "";
     if (kind === "Icon") title = a.title;
-    if (kind) count(kind + (title ? ": " + title : ""));
+    if (kind === "Play" || kind === "Buy") count(kind + ": " + (a.dataset.platform || "Bandcamp"), { release: title });
+    else if (kind) count(kind + (title ? ": " + title : ""));
   }, true);
 
   var platforms = [
