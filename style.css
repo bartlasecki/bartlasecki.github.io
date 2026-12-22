@@ -113,7 +113,7 @@ a { color: inherit; }
 .site-nav .nav-social a::after { display: none; }
 .site-nav .nav-social svg { display: block; width: 15px; height: 15px; fill: currentColor; }
 
-/* Phones: About/Works/Contact have no room beside the menu, so there Instagram/Facebook
+/* Phones: the pages other than home have no room beside the menu, so there Instagram/Facebook
    move to the end of the footer row instead (footer.js puts a copy there). The home page
    keeps them at the top. */
 .footer-icons .footer-social { display: none; }
@@ -239,6 +239,8 @@ a:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
 
 /* Round letters (C, O) carry a little built-in side space; pull them onto the text edge */
 .page-title h1.optical-c { margin-left: -.037em; }
+/* Same for the straight stem of the L in "Live" */
+.page-title h1.optical-l { margin-left: -.05em; }
 
 .page-title h1 {
   font-weight: 300;
@@ -293,8 +295,8 @@ a:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
     linear-gradient(to right, rgba(5,5,6,0) 72%, var(--bg) 100%);
 }
 
-/* ---------- Contact page ---------- */
-/* Studio photo (3:2): keep Bartosz and the modular synth in frame on any screen shape.
+/* ---------- Live and Contact pages ---------- */
+/* Studio photo on Live (3:2): keep Bartosz and the modular synth in frame on any screen shape.
    Same idea as the About photo: the photo is 1.5 x (window height) wide, the column is
    5/12 of the window. The point between face and synth sits at 46% of the photo's width,
    so slide the photo until that point is in the middle of the column (never leaving a gap).
@@ -304,7 +306,7 @@ a:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
   object-position: min(0px, max(calc(41.667vw - 150svh), -43.5svh, calc(20.833vw - 69svh))) 35%;
 }
 
-/* Score photo (2000 x 1531, so 1.306 x the window height wide): centre the column on the
+/* Score photo on Contact (2000 x 1531, so 1.306 x the window height wide): centre the column on the
    hands and score (52% across), but on tall, narrow columns keep the photo's 70% line
    inside the frame so the whole head stays in. */
 .portrait--score img {
@@ -1040,11 +1042,31 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 
 /* ---------- Phones ---------- */
-@media (max-width: 560px) {
+/* Menu: smaller and closer together, so the name and all four pages stay on one line */
+.site-nav .home-link { white-space: nowrap; }
+@media (max-width: 660px) {
   .site-nav .home-link,
   .site-nav ul a { font-size: .68rem; letter-spacing: .2em; }
   .site-nav ul { gap: 1.1rem; }
+}
+@media (max-width: 440px) {
+  .site-nav .home-link,
+  .site-nav ul a { letter-spacing: .12em; }
+  .site-nav ul { gap: .8rem; }
+  .site-nav ul a::after { right: .12em; }
+}
+@media (max-width: 370px) {
+  .site-nav .home-link,
+  .site-nav ul a { letter-spacing: .06em; }
+  .site-nav ul { gap: .7rem; }
+  .site-nav ul a::after { right: .06em; }
+}
+@media (max-width: 340px) {
+  .site-nav .home-link,
+  .site-nav ul a { font-size: .62rem; }
+}
 
+@media (max-width: 560px) {
   /* a little more shade behind the menu on small screens */
   .home::after {
     background:

@@ -2,7 +2,7 @@
    copy of the icons:
    - streaming links (Spotify ... Deezer) go in the footer
    - social links (Instagram, Facebook) go beside the top menu
-     (on phones, About/Works/Contact have no room up there, so they go at the end of the
+     (on phones, the pages other than home have no room up there, so they go at the end of the
      footer row instead; the home page keeps them at the top)
    To change a link, edit the lists below (name, address, icon).
    Under the copyright line there are two small links: "AI Statement" (/ai-statement)
@@ -74,7 +74,7 @@
   // Instagram and Facebook beside the top menu
   var nav = document.querySelector(".site-nav");
   // On phones only the home page has room for them up there (the other pages have the name
-  // on the left), so on About/Works/Contact phones get them at the end of the footer row.
+  // on the left), so on those pages phones get them at the end of the footer row.
   var roomOnPhones = !!nav && !nav.querySelector(".home-link");
   if (nav) {
     var follow = document.createElement("ul");
@@ -112,7 +112,7 @@
   footer.innerHTML =
     '<div data-nosnippet>' +
     signup +
-    '<ul class="footer-links">' + page("/about", "About") + page("/works", "Works") + page("/contact", "Contact") + '</ul>' +
+    '<ul class="footer-links">' + page("/about", "About") + page("/works", "Works") + page("/live", "Live") + page("/contact", "Contact") + '</ul>' +
     '<hr class="footer-rule">' +
     '<ul class="footer-icons" aria-label="Listen">' + icons + '</ul>' +
     '<hr class="footer-rule">' +

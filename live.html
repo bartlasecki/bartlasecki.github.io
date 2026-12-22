@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live | Bartosz Lasecki</title>
+  <meta name="description" content="Concerts and live dates from composer and producer Bartosz Lasecki.">
+  <link rel="canonical" href="https://bartoszlasecki.com/live">
+  <meta name="theme-color" content="#050506">
+  <!-- AI training: rights reserved (machine-readable, see /ai-statement and /.well-known/tdmrep.json) -->
+  <meta name="tdm-reservation" content="1">
+  <meta name="tdm-policy" content="https://bartoszlasecki.com/ai-statement">
+
+  <!-- Link previews (iMessage, Instagram, Facebook, X, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bartosz Lasecki">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bartosz Lasecki — Live">
+  <meta property="og:description" content="Concerts and live dates.">
+  <meta property="og:url" content="https://bartoszlasecki.com/live">
+  <meta property="og:image" content="https://bartoszlasecki.com/images/share/live.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bartosz Lasecki beside a rack of analog synthesizers">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://bartoszlasecki.com/live",
+    "name": "Bartosz Lasecki live",
+    "about": { "@id": "https://bartoszlasecki.com/#person", "@type": "Person", "name": "Bartosz Lasecki" }
+  }
+  </script>
+
+  <!-- Image credits for Google (not shown on the page). The same names are inside the image files. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://bartoszlasecki.com/images/live.jpg",
+        "name": "Bartosz Lasecki in his studio with synthesizers",
+        "description": "Composer and producer Bartosz Lasecki beside a rack of analog synthesizers in his studio. Photographed by Fuad Shafiyev in the summer of 2026.",
+        "creator": {
+          "@type": "Person",
+          "name": "Fuad Shafiyev"
+        },
+        "creditText": "Fuad Shafiyev",
+        "dateCreated": "2026"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="style.css?v=35">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="home-link" href="/">Bartosz Lasecki</a>
+    <ul>
+      <li><a href="/about">About</a></li>
+      <li><a href="/works">Works</a></li>
+      <li><a href="/live" aria-current="page">Live</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="split">
+    <div class="portrait portrait--studio">
+      <img src="images/live.jpg" alt="Bartosz Lasecki beside a rack of analog synthesizers in his studio" width="2000" height="1333">
+    </div>
+
+    <div class="split-content">
+      <header class="page-title">
+        <h1 class="optical-l">Live</h1>
+      </header>
+
+      <!-- When there are concerts, replace these two lines with the dates. -->
+      <main class="prose">
+        <p class="lead">No concerts at the moment.</p>
+        <p>A live show is in the works. Join the <a class="to-signup" href="#site-footer">mailing list</a> to hear when there are dates.</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- footer content comes from footer.js (shared by all pages) -->
+  <footer class="site-footer" id="site-footer">
+    <p class="footer-copy">&copy; Bartosz Lasecki</p>
+  </footer>
+  <script src="footer.js?v=12"></script>
+
+  <script>
+    // "mailing list" goes down to the signup in the footer, ready to type in
+    document.querySelector(".to-signup").addEventListener("click", (e) => {
+      const input = document.querySelector(".signup input");
+      if (!input) return;
+      e.preventDefault();
+      input.scrollIntoView({ block: "center" });
+      input.focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>
