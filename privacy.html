@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; Legal | Bartosz Lasecki</title>
+  <meta name="description" content="Privacy and legal information for bartoszlasecki.com: no cookies, ads, analytics or trackers, plus hosting, videos, email, copyright and contact.">
+  <link rel="canonical" href="https://bartoszlasecki.com/privacy">
+  <meta name="theme-color" content="#050506">
+  <!-- AI training: rights reserved (machine-readable, see /ai-statement and /.well-known/tdmrep.json) -->
+  <meta name="tdm-reservation" content="1">
+  <meta name="tdm-policy" content="https://bartoszlasecki.com/ai-statement">
+
+  <!-- Link previews (iMessage, Instagram, Facebook, X, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bartosz Lasecki">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Privacy &amp; Legal — Bartosz Lasecki">
+  <meta property="og:description" content="Privacy, copyright and contact information for bartoszlasecki.com.">
+  <meta property="og:url" content="https://bartoszlasecki.com/privacy">
+  <meta property="og:image" content="https://bartoszlasecki.com/images/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bartosz Lasecki in his studio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://bartoszlasecki.com/privacy",
+    "name": "Privacy & Legal",
+    "author": { "@id": "https://bartoszlasecki.com/#person", "@type": "Person", "name": "Bartosz Lasecki" }
+  }
+  </script>
+
+  <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="style.css?v=33">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="home-link" href="/">Bartosz Lasecki</a>
+    <ul>
+      <li><a href="/about">About</a></li>
+      <li><a href="/works">Works</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Linked from "Privacy & Legal" at the bottom of every page (footer.js).
+       Everything here has to stay true. If the site ever gets a newsletter form, visitor
+       statistics or anything else that collects information, update this page and its date. -->
+  <main class="statement">
+    <header class="page-title">
+      <h1>Privacy &amp; Legal</h1>
+    </header>
+
+    <div class="prose">
+      <p class="lead">This site doesn’t set cookies, and it has no ads, analytics or trackers. There’s nothing to sign up for and no form to fill in.</p>
+
+      <h2>Who runs this site</h2>
+      <!-- The address is put together by the script at the bottom (same light spam guard as the
+           Contact page). To change it, edit data-user (before the @) and data-domain (after it). -->
+      <p>I’m Bartosz Lasecki, a composer and producer working between New York and Poland, and this is my own website. If you have a question about anything on this page, email <a class="js-email" data-user="bartlasecki" data-domain="gmail.com"></a></p>
+
+      <h2>Hosting</h2>
+      <p>The site is hosted on GitHub Pages. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">logs visitors’ IP addresses</a> for security. I don’t have access to those logs. GitHub’s <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy statement</a> covers how it handles personal information.</p>
+
+      <h2>Videos</h2>
+      <p>The videos on the Works page are on YouTube. Nothing loads from YouTube until you press play. Once you do, YouTube may collect information about your visit under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</p>
+
+      <h2>Links to other sites</h2>
+      <p>Links to Spotify, Bandcamp, Instagram and other sites take you to services I don’t run. Each one has its own privacy policy.</p>
+
+      <h2>If you email me</h2>
+      <p>I use your address and your message to read and answer your email, and for nothing else. I don’t sell or share them, and I won’t add you to a mailing list. I use Gmail, so Google handles the email too. If you’d like me to delete our emails, just ask.</p>
+
+      <h2>Copyright</h2>
+      <p>The music, recordings, videos, photographs, artwork and text on this site belong to me or are used with permission. All rights are reserved, so please ask before you copy, publish or use any of it. For licensing, see the <a href="/contact">Contact</a> page. For AI, see my <a href="/ai-statement">AI Statement</a>.</p>
+
+      <h2>Changes</h2>
+      <p>If any of this changes, I’ll update this page. Last updated December&nbsp;22, 2026.</p>
+    </div>
+  </main>
+
+  <!-- footer content comes from footer.js (shared by all pages) -->
+  <footer class="site-footer" id="site-footer">
+    <p class="footer-copy">&copy; Bartosz Lasecki</p>
+  </footer>
+  <script src="footer.js?v=9"></script>
+
+  <script>
+    document.querySelectorAll(".js-email").forEach((link) => {
+      const user = link.dataset.user;
+      const domain = link.dataset.domain;
+      link.href = "mailto:" + user + "@" + domain;
+      link.replaceChildren(user, document.createElement("wbr"), "@" + domain);
+    });
+  </script>
+</body>
+</html>

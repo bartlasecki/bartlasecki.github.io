@@ -779,7 +779,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 .notfound + .site-footer { margin-top: 0; }
 
-/* ---------- AI Statement (ai-statement.html) ---------- */
+/* ---------- AI Statement and Privacy & Legal (ai-statement.html, privacy.html) ---------- */
 /* One text column, like the Works page, with the long title a little smaller than the one-word ones */
 .statement {
   width: min(100% - 2 * var(--edge), 1440px);
@@ -793,6 +793,17 @@ html:has(.viewer[open]) { overflow: hidden; }
   line-height: 1.08;
   text-wrap: balance; /* on phones: "Statement on AI / and my music", not one word alone on line 2 */
 }
+
+/* small headings between paragraphs (Privacy & Legal) */
+.prose h2 {
+  margin-top: 2.4em;
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.prose h2 + p { margin-top: .5em; }
 
 /* links inside running text (the licensing email) */
 .prose a {
@@ -878,8 +889,12 @@ html:has(.viewer[open]) { overflow: hidden; }
   color: var(--muted);
 }
 
-/* "AI Statement" link under the copyright line */
+/* "AI Statement" and "Privacy & Legal" links under the copyright line */
 .footer-legal {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
   margin-top: .7rem;
   font-size: .74rem;
   letter-spacing: .05em;
