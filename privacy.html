@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy &amp; Legal | Bartosz Lasecki</title>
-  <meta name="description" content="Privacy and legal information for bartoszlasecki.com: no cookies, ads, analytics or trackers, plus the mailing list, hosting, videos, copyright and contact.">
+  <meta name="description" content="Privacy and legal information for bartoszlasecki.com: no cookies and no ads, plus visitor statistics, the mailing list, hosting, videos, copyright and contact.">
   <link rel="canonical" href="https://bartoszlasecki.com/privacy">
   <meta name="theme-color" content="#050506">
   <!-- AI training: rights reserved (machine-readable, see /ai-statement and /.well-known/tdmrep.json) -->
@@ -55,20 +55,25 @@
   </nav>
 
   <!-- Linked from "Privacy & Legal" at the bottom of every page (footer.js).
-       Everything here has to stay true. If the site ever gets visitor statistics or anything
-       else that collects information, update this page and its date. -->
+       Everything here has to stay true. If the mailing list, the visitor statistics (both in
+       footer.js) or anything else that collects information changes, update this page and its date. -->
   <main class="statement">
     <header class="page-title">
       <h1>Privacy &amp; Legal</h1>
     </header>
 
     <div class="prose">
-      <p class="lead">This site doesn’t set cookies, and it has no ads, analytics or trackers. The only thing you can sign up for is my mailing list.</p>
+      <p class="lead">This site doesn’t set cookies, and it has no ads. I count visits without collecting your name or anything else that tells me who you are. The only thing you can sign up for is my mailing list.</p>
 
       <h2>Who runs this site</h2>
       <!-- The address is put together by the script at the bottom (same light spam guard as the
            Contact page). To change it, edit data-user (before the @) and data-domain (after it). -->
       <p>I’m Bartosz Lasecki, a composer and producer working between New York and Poland, and this is my own website. If you have a question about anything on this page, email <a class="js-email" data-user="bartlasecki" data-domain="gmail.com"></a></p>
+
+      <h2>Visitor statistics</h2>
+      <p>I use a service called Umami to see how many people visit, roughly where they are and what they look at. It helps me decide where to play concerts and what to put on this site. For each visit it records the pages you open, the site you came from, your approximate location (such as your city), your language, your screen size, and your browser and type of device. It also counts clicks on links like Listen and Buy, video plays and mailing list signups.</p>
+
+      <p>Umami doesn’t use cookies. It uses your IP address to work out your approximate location and to tell visits apart, but it doesn’t save the address with the statistics. Umami is based in the United States and keeps the statistics there for six months. If your browser sends a “Do Not Track” signal, you’re not counted. You can read more in Umami’s <a href="https://umami.is/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
 
       <h2>Mailing list</h2>
       <p>If you join my mailing list, I use your email address to send you news about my music, videos and concerts, and for nothing else. You’ll first get an email asking you to confirm. Every email I send has an unsubscribe link, and you can ask me to delete your details at any time.</p>
@@ -99,7 +104,7 @@
   <footer class="site-footer" id="site-footer">
     <p class="footer-copy">&copy; Bartosz Lasecki</p>
   </footer>
-  <script src="footer.js?v=10"></script>
+  <script src="footer.js?v=11"></script>
 
   <script>
     document.querySelectorAll(".js-email").forEach((link) => {
