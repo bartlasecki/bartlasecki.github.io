@@ -889,6 +889,74 @@ html:has(.viewer[open]) { overflow: hidden; }
 .tracklist li::before { content: counter(track); color: var(--muted); }
 .tracklist li > span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* The acts of the album, above their tracks */
+.tracklist .tracklist-act { display: block; counter-increment: none; padding: .9rem 0 .15rem; font-size: .9rem; color: var(--muted); }
+.tracklist .tracklist-act:first-child { padding-top: .2rem; }
+.tracklist .tracklist-act::before { content: none; }
+
+/* Notes on the tracks: each one opens and closes */
+.notes { margin-top: 1.25rem; border-bottom: 1px solid rgba(236, 234, 230, .12); }
+.notes details { border-top: 1px solid rgba(236, 234, 230, .12); }
+.notes summary {
+  display: flex; align-items: center; gap: 1rem;
+  min-height: 56px; padding: .5rem 0;
+  list-style: none; cursor: pointer;
+  font-size: 1.05rem; line-height: 1.4; color: var(--text);
+}
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary::after { content: "+"; margin-left: auto; padding: 0 .35rem; font-size: 1.4rem; line-height: 1; color: var(--muted); transition: color .25s ease; }
+.notes details[open] summary::after { content: "–"; }
+.notes summary:hover::after { color: var(--text); }
+.notes summary:focus-visible { outline: 1px solid var(--soft); outline-offset: 2px; }
+.note-num { flex: none; width: 2.9rem; color: var(--muted); }
+.notes .prose { margin: .25rem 0 0; padding: 0 0 2rem 3.9rem; max-width: 47rem; animation: none; }
+.notes q { quotes: "“" "”"; font-style: italic; }
+.notes .poem { margin-top: 1.8em; color: var(--text); }
+@media (max-width: 560px) { .notes .prose { padding-left: 0; } }
+
+/* CD booklet: a few pages to look at, and the full-screen reader */
+.booklet-text { max-width: 40rem; margin-top: 1rem; font-size: 1.05rem; line-height: 1.7; color: var(--soft); }
+.booklet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.5rem); margin-top: 1.75rem; }
+.booklet button { display: block; padding: 0; border: 0; border-radius: 2px; background: #0f1014; overflow: hidden; cursor: pointer; }
+.booklet img { display: block; width: 100%; height: auto; transition: transform .8s var(--ease); }
+.booklet button:hover img, .booklet button:focus-visible img { transform: scale(1.03); }
+.booklet button:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
+button.pill-link { background: none; font-family: inherit; cursor: pointer; }
+button.pill-link:hover, button.pill-link:focus-visible { background: var(--text); }
+
+.book[open] { display: block; }
+.book::backdrop { background: var(--bg); }
+.book-pages {
+  --page-h: min(86vh, (100vw - 11rem) / 2 / .977);
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.book-pages img { width: auto; height: var(--page-h); box-shadow: 0 30px 90px rgba(0, 0, 0, .8); cursor: pointer; user-select: none; -webkit-user-select: none; }
+.book-turn {
+  position: fixed; top: 50%; z-index: 2;
+  width: 48px; height: 48px; margin-top: -24px;
+  display: grid; place-items: center;
+  border: 0; background: none; color: var(--text); cursor: pointer;
+  transition: opacity .2s ease;
+}
+.book-turn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.25; }
+.book-turn:disabled { opacity: .2; cursor: default; }
+.book-turn:focus-visible { outline: 1px solid var(--soft); outline-offset: -4px; }
+.book-prev { left: clamp(.25rem, 1.5vw, 1.5rem); }
+.book-next { right: clamp(.25rem, 1.5vw, 1.5rem); }
+.book-count { position: fixed; left: 0; right: 0; bottom: 1rem; text-align: center; font-size: .85rem; letter-spacing: .05em; color: var(--muted); pointer-events: none; }
+
+/* one page at a time: phones, tablets and tall windows */
+@media (max-width: 860px), (max-aspect-ratio: 6/5) {
+  .book-pages img { width: min(100vw, 80vh * .977); height: auto; }
+  .book-turn { top: auto; bottom: .35rem; margin: 0; }
+}
+/* phones: text pages lose a little of their painted edges, so the words are bigger */
+@media (max-width: 560px) {
+  .booklet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-pages img.is-text { width: 100vw; height: auto; aspect-ratio: 81 / 100; object-fit: cover; }
+}
+
 /* The album's boot sequence, in computer lettering */
 .boot {
   margin-top: 2rem;
