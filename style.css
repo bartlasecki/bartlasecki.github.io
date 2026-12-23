@@ -865,6 +865,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 .release-facts > div { grid-template-columns: 6rem 1fr; padding: .3rem 0; }
 .release-facts a,
+.credits a,
 .tracklist a {
   text-decoration: underline;
   text-decoration-color: rgba(236, 234, 230, .3);
@@ -873,6 +874,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   transition: color .25s ease, text-decoration-color .25s ease;
 }
 .release-facts a:hover, .release-facts a:focus-visible,
+.credits a:hover, .credits a:focus-visible,
 .tracklist a:hover, .tracklist a:focus-visible { color: var(--text); text-decoration-color: var(--text); }
 
 .release-top h2 { margin-top: 2.25rem; }
