@@ -100,7 +100,7 @@ a { color: inherit; }
 .site-nav ul a:focus-visible::after,
 .site-nav ul a[aria-current]::after { transform: scaleX(1); }
 
-/* Instagram and Facebook beside the menu (added by footer.js) */
+/* Instagram, YouTube and TikTok beside the menu (added by footer.js) */
 .site-nav .nav-social {
   margin-left: clamp(1.5rem, 3.4vw, 2.75rem);
   gap: clamp(.85rem, 1.5vw, 1.15rem);
@@ -113,7 +113,7 @@ a { color: inherit; }
 .site-nav .nav-social a::after { display: none; }
 .site-nav .nav-social svg { display: block; width: 15px; height: 15px; fill: currentColor; }
 
-/* Phones: the pages other than home have no room beside the menu, so there Instagram/Facebook
+/* Phones: the pages other than home have no room beside the menu, so there those icons
    move to the end of the footer row instead (footer.js puts a copy there). The home page
    keeps them at the top. */
 .footer-icons .footer-social { display: none; }
@@ -1067,7 +1067,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .footer-legal a:focus-visible,
 .footer-legal a[aria-current="page"] { color: var(--text); text-decoration-color: var(--text); }
 
-/* Phones show 9 icons (7 streaming + Instagram, Facebook): keep them on one row */
+/* Phones show 9 icons (6 streaming + Instagram, YouTube, TikTok): keep them on one row */
 @media (max-width: 560px) {
   .footer-icons { gap: 0; }
   .footer-icons a { width: 38px; height: 38px; }
