@@ -34,13 +34,15 @@
   }
 
   // Count clicks on links that leave the site, e.g. "Play: Spotify" and "Buy: Bandcamp" (with the
-  // release's name attached), "Video: Wave", "IMDb: Americano", "Icon: Spotify", "Email: General".
+  // release's name attached), "Video: Wave", "IMDb: Americano", "Icon: Spotify", "Email: General",
+  // and downloads: "Download: Press kit".
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     var item = a.closest("[data-count], .grid li, .contact-row");
     var title = item && (item.dataset.count || (item.querySelector(".card-title, h2") || {}).textContent) || "";
-    var kind = a.dataset.video ? "Video" :
+    var kind = a.hasAttribute("download") ? "Download" :
+      a.dataset.video ? "Video" :
       a.protocol === "mailto:" ? "Email" :
       a.closest(".footer-icons, .nav-social") ? "Icon" :
       /bandcamp\.com$/.test(a.hostname) || a.closest(".listen-links--buy") ? "Buy" :
