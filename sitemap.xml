@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bartoszlasecki.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/bartosz.jpg</image:loc></image:image>
   </url>
   <url>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://bartoszlasecki.com/listen/android-among-the-clouds</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/works/release-android-among-the-clouds.jpg</image:loc></image:image>
   </url>
   <url>
@@ -56,17 +56,17 @@
   </url>
   <url>
     <loc>https://bartoszlasecki.com/listen/sundance</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/works/release-sundance.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bartoszlasecki.com/listen/are-you-listening</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/works/release-are-you-listening.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bartoszlasecki.com/listen/nimbostratus</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://bartoszlasecki.com/images/works/release-nimbostratus.jpg</image:loc></image:image>
   </url>
   <url>
