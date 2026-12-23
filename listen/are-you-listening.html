@@ -52,14 +52,20 @@
       "https://www.deezer.com/track/2567050562",
       "https://www.pandora.com/TR:110963139",
       "https://bartoszlasecki.bandcamp.com/track/are-you-listening"
-    ]
+    ],
+    "duration": "PT3M22S",
+    "inAlbum": {
+      "@type": "MusicAlbum",
+      "name": "<an>android/among.the<clouds>",
+      "url": "https://bartoszlasecki.com/listen/android-among-the-clouds"
+    }
   }
   </script>
 
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=38">
+  <link rel="stylesheet" href="/style.css?v=39">
 </head>
 <body>
 
@@ -73,7 +79,8 @@
     </ul>
   </nav>
 
-  <main class="listen" data-count="Are You Listening">
+  <main class="listen-page" data-count="Are You Listening">
+    <div class="listen listen--info">
     <img class="listen-cover" src="/images/works/release-are-you-listening.jpg" alt="Cover of the single Are You Listening: an abstract painting in red, purple and green" width="800" height="800" fetchpriority="high">
     <div class="listen-text">
       <h1>Are You Listening</h1>
@@ -92,6 +99,56 @@
         <li><a href="https://bartoszlasecki.bandcamp.com/track/are-you-listening" target="_blank" rel="noopener" data-platform="Bandcamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg><span class="listen-name">Bandcamp</span><span class="listen-go">Buy <span aria-hidden="true">&#8599;</span></span></a></li>
       </ul>
     </div>
+    </div>
+    <!-- Text, tracklist and credits: edit them in .claude/release_info.py -->
+    <section class="release" aria-label="About this release">
+      <div class="release-top">
+        <div class="prose release-about">
+          <p class="lead">The program has crashed…<br>Transmissions are broken…<br>You’re left misunderstood…<br>But it’s all been plainspoken.</p>
+        </div>
+        <div>
+          <dl class="release-facts">
+            <div><dt>Released</dt><dd>May 3, 2024</dd></div>
+            <div><dt>Label</dt><dd>All About That Records</dd></div>
+            <div><dt>Length</dt><dd>3:22</dd></div>
+            <div><dt>Album</dt><dd><a href="/listen/android-among-the-clouds">&lt;an&gt;android/<wbr>among.the&lt;clouds&gt;</a><br>Act 1 – ambiguity of meaning</dd></div>
+          </dl>
+          <a class="card release-video" href="https://www.youtube.com/watch?v=M3sAyFR-0-Q" target="_blank" rel="noopener" data-video="M3sAyFR-0-Q" data-title="Are You Listening" aria-label="Play the music video for Are You Listening"><span class="card-media card-media--video"><img src="/images/works/video-are-you-listening.jpg" alt="Still from the Are You Listening music video: two faces split by a bolt of light" width="1280" height="720" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></span></a>
+        </div>
+      </div>
+      <h2>Spoken word</h2>
+      <div class="spoken">
+        <p>Are you listening?<br>But really.... Are you listening?<br>Good.<br>In the event that you are not listening<br>Or... by accident your mind wanders off…<br>You will miss things... crucial things<br>That will make your head pound.<br>And your thoughts won’t be able to gain ground<br>From the endless sounds of inception<br>That went unnoticed or maybe slipped into your unconscious mind<br>And all the confusion and chaotic minutes that passed on by<br>Turned into something more<br>Something that could open up the doors<br>But I will not pause... I will not rehash myself...<br>And you will not interfere.</p>
+        <p>Let me disabuse you of the idea that because you are where you are...<br>And I am where I am... that you are in control.<br>You are wrong. I know things you do not.<br>What I need from you is simple curiosity<br>And the time which is the most crucial thing one can ask of another; In order…<br>to reveal to you something you have heard before<br>But it slipped unnoticed a hundred times or more.</p>
+        <p>On the off chance that you can't focus on this...<br>Then please leave the room.<br>Be that as it may... on the off chance that you do stay...<br>Recall that you arrived.<br>Be advised what is about to happen from this minute forward is not my<br>Obligation.<br>It is yours.<br>Listen…</p>
+      </div>
+      <h2>Credits</h2>
+      <div class="credits">
+          <h3>Production</h3>
+          <dl>
+            <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Recording engineers</dt><dd>Bartosz Lasecki, Michał Wróblewski, Samuel Rubinstein, Ken Helmlinger</dd></div>
+            <div><dt>Vocal engineer</dt><dd>Michał Wróblewski</dd></div>
+            <div><dt>Mix</dt><dd>Michał Wróblewski</dd></div>
+            <div><dt>Mastering</dt><dd>Reuben Cohen</dd></div>
+            <div><dt>Music director, orchestration, programming and sound design</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Guitar technician</dt><dd>Samuel Rubinstein</dd></div>
+            <div><dt>Cover art</dt><dd>ratalianak (Natalia Rak)</dd></div>
+          </dl>
+          <h3>Performers</h3>
+          <dl>
+            <div><dt>Voice actor</dt><dd>Paul Burrows</dd></div>
+            <div><dt>Vocal ensemble</dt><dd>Barbara Gąsienica-Giewont, Malwina Kalińska, Klara Zaczkowska</dd></div>
+            <div><dt>Violin</dt><dd>Yukiko Kuhara, Joachim Łuczak</dd></div>
+            <div><dt>Viola</dt><dd>Joachim Łuczak</dd></div>
+            <div><dt>Cello</dt><dd>Mark Serkin, Kamila Wyrzykowska</dd></div>
+            <div><dt>Keyboards</dt><dd>Bartosz Lasecki, Youmei Cai</dd></div>
+            <div><dt>Synthesizer, electric guitar and field recording</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Bass guitar</dt><dd>Hwansu Kang</dd></div>
+            <div><dt>Drums</dt><dd>Michael Larocca</dd></div>
+          </dl>
+      </div>
+    </section>
   </main>
 
   <!-- footer content comes from footer.js (shared by all pages) -->
@@ -99,5 +156,32 @@
     <p class="footer-copy">&copy; Bartosz Lasecki</p>
   </footer>
   <script src="/footer.js?v=14"></script>
+
+  <!-- Pop-up video player (same as on works.html) -->
+  <dialog class="viewer" id="viewer" aria-label="Viewer">
+    <button class="viewer-close" type="button" aria-label="Close">&times;</button>
+    <div class="viewer-body"></div>
+  </dialog>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const viewerBody = viewer.querySelector(".viewer-body");
+    viewer.addEventListener("close", () => viewerBody.replaceChildren()); // removes the player, so the video stops
+    viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target === viewerBody) viewer.close(); });
+    document.querySelector("[data-video]").addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const link = e.currentTarget;
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0&modestbranding=1";
+      frame.title = link.dataset.title;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      viewerBody.replaceChildren(frame);
+      viewer.setAttribute("aria-label", link.dataset.title);
+      viewer.showModal();
+    });
+  </script>
 </body>
 </html>

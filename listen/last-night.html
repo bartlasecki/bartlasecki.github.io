@@ -48,14 +48,15 @@
       "https://tidal.com/browse/track/84713642",
       "https://www.deezer.com/track/462812122",
       "https://www.pandora.com/TR:74702039"
-    ]
+    ],
+    "duration": "PT5M21S"
   }
   </script>
 
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=38">
+  <link rel="stylesheet" href="/style.css?v=39">
 </head>
 <body>
 
@@ -69,7 +70,8 @@
     </ul>
   </nav>
 
-  <main class="listen" data-count="Last Night">
+  <main class="listen-page" data-count="Last Night">
+    <div class="listen listen--info">
     <img class="listen-cover" src="/images/works/collab-somuchso-last-night.jpg" alt="Cover of Last Night by somuchso: looking up a square spiral staircase" width="800" height="800" fetchpriority="high">
     <div class="listen-text">
       <h1>Last Night</h1>
@@ -84,6 +86,22 @@
         <li><a href="https://www.pandora.com/TR:74702039" target="_blank" rel="noopener" data-platform="Pandora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.882 0v24H8.32a1.085 1.085 0 001.085-1.085v-4.61h1.612c7.88 0 11.103-4.442 11.103-9.636C22.119 2.257 17.247 0 12.662 0H1.882Z"/></svg><span class="listen-name">Pandora <span class="listen-note">US only</span></span><span class="listen-go">Listen <span aria-hidden="true">&#8599;</span></span></a></li>
       </ul>
     </div>
+    </div>
+    <!-- Text: edit it in .claude/release_info.py -->
+    <section class="release" aria-label="About this release">
+      <div class="release-top">
+        <div class="prose release-about">
+          <p class="lead">A single by somuchso.</p>
+        </div>
+        <div>
+          <dl class="release-facts">
+            <div><dt>Released</dt><dd>March 9, 2018</dd></div>
+            <div><dt>Label</dt><dd>All About That Records</dd></div>
+            <div><dt>Length</dt><dd>5:21</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- footer content comes from footer.js (shared by all pages) -->

@@ -52,14 +52,20 @@
       "https://www.deezer.com/track/3080152411",
       "https://www.pandora.com/TR:141367757",
       "https://bartoszlasecki.bandcamp.com/track/loopy-tangerine-part-1-3"
-    ]
+    ],
+    "duration": "PT4M31S",
+    "inAlbum": {
+      "@type": "MusicAlbum",
+      "name": "<an>android/among.the<clouds>",
+      "url": "https://bartoszlasecki.com/listen/android-among-the-clouds"
+    }
   }
   </script>
 
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=38">
+  <link rel="stylesheet" href="/style.css?v=39">
 </head>
 <body>
 
@@ -73,7 +79,8 @@
     </ul>
   </nav>
 
-  <main class="listen" data-count="Loopy Tangerine – Part 1">
+  <main class="listen-page" data-count="Loopy Tangerine – Part 1">
+    <div class="listen listen--info">
     <img class="listen-cover" src="/images/works/release-loopy-tangerine.jpg" alt="Cover of the single Loopy Tangerine – Part 1: a bitten tangerine on a plate, with a blue digital pattern inside" width="800" height="800" fetchpriority="high">
     <div class="listen-text">
       <h1>Loopy Tangerine – Part 1</h1>
@@ -92,6 +99,49 @@
         <li><a href="https://bartoszlasecki.bandcamp.com/track/loopy-tangerine-part-1-3" target="_blank" rel="noopener" data-platform="Bandcamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg><span class="listen-name">Bandcamp</span><span class="listen-go">Buy <span aria-hidden="true">&#8599;</span></span></a></li>
       </ul>
     </div>
+    </div>
+    <!-- Text, tracklist and credits: edit them in .claude/release_info.py -->
+    <section class="release" aria-label="About this release">
+      <div class="release-top">
+        <div class="prose release-about">
+          <p>“Loopy Tangerine – Part 1” is an evocative neoclassical composition that seamlessly fuses classical cello performance with innovative looping technology.</p>
+          <p>This piece delves into themes of melancholy, passion, love, anxiety, and the depths of the human condition. Conceived during a period of personal longing and introspection, it captures emotions of isolation, uncertainty, and an intense desire for connection, offering listeners an emotionally rich experience that is both timeless and contemporary.</p>
+          <p>The music video, directed by Albert Newberry, features cellist Mark Serkin layering loops, each locked inside a monitor as he adds new melodies. This visual concept symbolizes emotions frozen in time and space, providing a multisensory journey that bridges music and visual art, and enhancing the composition’s emotional depth.</p>
+        </div>
+        <div>
+          <dl class="release-facts">
+            <div><dt>Released</dt><dd>November 29, 2024</dd></div>
+            <div><dt>Label</dt><dd>All About That Records</dd></div>
+            <div><dt>Length</dt><dd>4:31</dd></div>
+            <div><dt>Album</dt><dd><a href="/listen/android-among-the-clouds">&lt;an&gt;android/<wbr>among.the&lt;clouds&gt;</a></dd></div>
+          </dl>
+          <a class="card release-video" href="https://www.youtube.com/watch?v=OFv_VaOSh6A" target="_blank" rel="noopener" data-video="OFv_VaOSh6A" data-title="Loopy Tangerine – Part 1" aria-label="Play the music video for Loopy Tangerine – Part 1"><span class="card-media card-media--video"><img src="/images/works/video-loopy-tangerine.jpg" alt="Still from the Loopy Tangerine – Part 1 music video: cellist Mark Serkin playing in a studio with monitors around him" width="1280" height="720" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></span></a>
+        </div>
+      </div>
+      <h2>Credits</h2>
+      <div class="credits">
+          <h3>Music</h3>
+          <dl>
+            <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Cello</dt><dd>Mark Serkin</dd></div>
+            <div><dt>Recording and sound engineer</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Mixing engineer</dt><dd>Michał Wróblewski</dd></div>
+            <div><dt>Mastering engineer</dt><dd>Reuben Cohen</dd></div>
+            <div><dt>Cover art</dt><dd>ratalianak (Natalia Rak)</dd></div>
+          </dl>
+          <h3>Music video</h3>
+          <dl>
+            <div><dt>Director</dt><dd>Albert Newberry</dd></div>
+            <div><dt>Cellist</dt><dd>Mark Serkin</dd></div>
+            <div><dt>Director of photography</dt><dd>Albert Newberry</dd></div>
+            <div><dt>Producer</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Editor and color grading</dt><dd>Albert Newberry</dd></div>
+            <div><dt>Visual effects</dt><dd>Aaron Griffin</dd></div>
+            <div><dt>Creative direction</dt><dd>Bartosz Lasecki, Albert Newberry</dd></div>
+            <div><dt>Studio</dt><dd>All About That Records</dd></div>
+          </dl>
+      </div>
+    </section>
   </main>
 
   <!-- footer content comes from footer.js (shared by all pages) -->
@@ -99,5 +149,32 @@
     <p class="footer-copy">&copy; Bartosz Lasecki</p>
   </footer>
   <script src="/footer.js?v=14"></script>
+
+  <!-- Pop-up video player (same as on works.html) -->
+  <dialog class="viewer" id="viewer" aria-label="Viewer">
+    <button class="viewer-close" type="button" aria-label="Close">&times;</button>
+    <div class="viewer-body"></div>
+  </dialog>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const viewerBody = viewer.querySelector(".viewer-body");
+    viewer.addEventListener("close", () => viewerBody.replaceChildren()); // removes the player, so the video stops
+    viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target === viewerBody) viewer.close(); });
+    document.querySelector("[data-video]").addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const link = e.currentTarget;
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0&modestbranding=1";
+      frame.title = link.dataset.title;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      viewerBody.replaceChildren(frame);
+      viewer.setAttribute("aria-label", link.dataset.title);
+      viewer.showModal();
+    });
+  </script>
 </body>
 </html>

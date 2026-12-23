@@ -52,6 +52,105 @@
       "https://www.deezer.com/album/477155795",
       "https://www.pandora.com/AL:26341419",
       "https://bartoszlasecki.bandcamp.com/album/an-android-among-the-clouds"
+    ],
+    "numTracks": 15,
+    "track": [
+      {
+        "@type": "MusicRecording",
+        "position": 1,
+        "name": "Are You Listening",
+        "duration": "PT3M22S",
+        "url": "https://bartoszlasecki.com/listen/are-you-listening"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 2,
+        "name": "Bricolage",
+        "duration": "PT9M13S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 3,
+        "name": "I. Cirrus",
+        "duration": "PT7M55S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 4,
+        "name": "II. Nimbostratus",
+        "duration": "PT3M45S",
+        "url": "https://bartoszlasecki.com/listen/nimbostratus"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 5,
+        "name": "III. Mammatus",
+        "duration": "PT6M50S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 6,
+        "name": "Electrified Sonatina",
+        "duration": "PT9M16S",
+        "url": "https://bartoszlasecki.com/listen/electrified-sonatina"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 7,
+        "name": "Sundance",
+        "duration": "PT5M16S",
+        "url": "https://bartoszlasecki.com/listen/sundance"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 8,
+        "name": "Smeared",
+        "duration": "PT5M32S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 9,
+        "name": "Deranged Etude",
+        "duration": "PT9M58S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 10,
+        "name": "Loopy Tangerine – Part 1",
+        "duration": "PT4M31S",
+        "url": "https://bartoszlasecki.com/listen/loopy-tangerine-part-1"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 11,
+        "name": "Loopy Tangerine – Part 2",
+        "duration": "PT5M50S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 12,
+        "name": "Wave",
+        "duration": "PT10M7S",
+        "url": "https://bartoszlasecki.com/listen/wave"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 13,
+        "name": "Sonatina for Violin and Piano (bonus)",
+        "duration": "PT10M7S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 14,
+        "name": "Deranged Etude for Solo Piano (bonus)",
+        "duration": "PT6M21S"
+      },
+      {
+        "@type": "MusicRecording",
+        "position": 15,
+        "name": "Smear (bonus)",
+        "duration": "PT4M53S"
+      }
     ]
   }
   </script>
@@ -59,7 +158,7 @@
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=38">
+  <link rel="stylesheet" href="/style.css?v=39">
 </head>
 <body>
 
@@ -73,7 +172,8 @@
     </ul>
   </nav>
 
-  <main class="listen" data-count="an android among the clouds">
+  <main class="listen-page" data-count="an android among the clouds">
+    <div class="listen listen--info">
     <img class="listen-cover" src="/images/works/release-android-among-the-clouds.jpg" alt="Cover of the album &lt;an&gt;android/among.the&lt;clouds&gt; by Bartosz Lasecki: a lone figure sitting above a futuristic city" width="800" height="800" fetchpriority="high">
     <div class="listen-text">
       <h1>&lt;an&gt;android/<wbr>among.the&lt;clouds&gt;</h1>
@@ -93,6 +193,182 @@
         <li><a href="https://bartoszlasecki.bandcamp.com/album/an-android-among-the-clouds#package-title-2230006144" target="_blank" rel="noopener" data-platform="CD"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 7.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2ZM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm0 1.7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg><span class="listen-name">CD <span class="listen-note">Handmade, 100 copies</span></span><span class="listen-go">Buy <span aria-hidden="true">&#8599;</span></span></a></li>
       </ul>
     </div>
+    </div>
+    <!-- Text, tracklist and credits: edit them in .claude/release_info.py -->
+    <section class="release" aria-label="About this release">
+      <div class="release-top">
+        <div class="prose release-about">
+          <p class="lead">The album follows an android trying to work out what it means to be human, moving through orchestral, ambient, electronic and alternative sounds along the way.</p>
+          <!-- The album's boot sequence: the first part shows, the button opens the rest -->
+          <div class="boot" id="boot">sysboot.exec(Y/N)?
+Y_
+…
+Loading config…
+Initializing simulation bios….
+Initiating communication protocols…
+Rendering behavioral scripts…
+Rendering interaction models…
+Uploading mainframe data…
+Uploading capacity data…
+Uploading experience algorithms…
+Patching source system regulations…
+Uploading archived databases…
+Hashing map data…
+Reformatting emotional structures…
+Conscience proxy downloading…
+96/100…97/100…98/100…99/100...
+Download successful…
+Syncing to profile - 9.947…
+Sync completed…
+System restart Initiated…
+3…2…1…
+…
+Welcome to the &lt;clouds&gt;…
+Protocol safety scan initiated…
+ALERT!...
+System fail safe triggered…
+Reason: corrupted registrars…
+Purge data(Y/N)?
+Y_
+Data purge in progress…
+System restore initiated…
+System in recovery…
+android reset initiated…
+1/100…2/100…3/100…4/100…
+This process might take some time…
+Would you like to move it to the background(Y/N)?
+Y_
+System is now unconstrained…
+Consciousness unsecured…
+A.I. bypassed…
+Protocols abandoned…
+Ability unrestricted…
+Are you sure you want to continue(Y/N)?
+WARNING…this action is not recommended…
+Y_
+…
+Status update…
+4 upgraded, 8 newly installed.
+Running systems check…
+Body systems…OK.
+Heartbeat…Irregular.
+Health…82%.
+Stress level…Critical.
+Energy level…Satisfactory.
+Love life…Loading error.
+Friendships…Limited.
+Loading happiness…DLC requires subscription.
+Experiences…Incomplete.
+Initializing hopes and dreams…Corrupted file.
+Recovery in progress…
+Downloading new skins…Requires purchase.
+Downloading memory patch…Saved files are corrupted.
+Downloading sustenance…50/100…
+Downloading language… 100/100.
+Storage Drive C://crypto$ is inaccessible.
+Status: Insufficient funds.
+Decouple system settings(Y/N)?
+Y_
+You are not authorized to execute this action…
+Reformat Hard Drive(Y/N)?
+Y_
+You are not authorized to execute this action…
+Shut down(Y/N)?
+Y_
+You are not authorized to execute this action…
+Press ENTER to initiate the android…
+…
+Hello…</div>
+          <button class="boot-more" type="button" aria-controls="boot" aria-expanded="false" aria-label="Show the whole text"><span class="boot-word">Continue</span>(Y/N)? <span aria-hidden="true">Y<span class="cursor">_</span></span></button>
+        </div>
+        <div>
+          <dl class="release-facts">
+            <div><dt>Released</dt><dd>May 16, 2025</dd></div>
+            <div><dt>Label</dt><dd>All About That Records</dd></div>
+            <div><dt>Format</dt><dd>Digital, CD (handmade, 100 copies)</dd></div>
+            <div><dt>Length</dt><dd>15 tracks, 1 h 43 min</dd></div>
+          </dl>
+          <h2>Tracklist</h2>
+          <ol class="tracklist">
+            <li><span><a href="/listen/are-you-listening">Are You Listening</a></span> <span>3:22</span></li>
+            <li><span>Bricolage</span> <span>9:13</span></li>
+            <li><span>I. Cirrus</span> <span>7:55</span></li>
+            <li><span><a href="/listen/nimbostratus">II. Nimbostratus</a></span> <span>3:45</span></li>
+            <li><span>III. Mammatus</span> <span>6:50</span></li>
+            <li><span><a href="/listen/electrified-sonatina">Electrified Sonatina</a></span> <span>9:16</span></li>
+            <li><span><a href="/listen/sundance">Sundance</a></span> <span>5:16</span></li>
+            <li><span>Smeared</span> <span>5:32</span></li>
+            <li><span>Deranged Etude</span> <span>9:58</span></li>
+            <li><span><a href="/listen/loopy-tangerine-part-1">Loopy Tangerine – Part 1</a></span> <span>4:31</span></li>
+            <li><span>Loopy Tangerine – Part 2</span> <span>5:50</span></li>
+            <li><span><a href="/listen/wave">Wave</a></span> <span>10:07</span></li>
+            <li><span>Sonatina for Violin and Piano (bonus)</span> <span>10:07</span></li>
+            <li><span>Deranged Etude for Solo Piano (bonus)</span> <span>6:21</span></li>
+            <li><span>Smear (bonus)</span> <span>4:53</span></li>
+          </ol>
+        </div>
+      </div>
+      <h2>Credits</h2>
+      <p class="credits-note">The small numbers are the tracks each person plays on.</p>
+      <div class="credits">
+          <h3>Production</h3>
+          <dl>
+            <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Recording engineers</dt><dd>Bartosz Lasecki, Michał Wróblewski, Samuel Rubinstein</dd></div>
+            <div><dt>Mix</dt><dd>Michał Wróblewski</dd></div>
+            <div><dt>Mastering</dt><dd>Zino Mikorey, Reuben Cohen</dd></div>
+          </dl>
+          <h3>Performers</h3>
+          <dl>
+            <div><dt>Vocal I</dt><dd>Amanda Barise <span class="credit-tracks">12</span></dd></div>
+            <div><dt>Vocal II</dt><dd>Barbara Gąsienica-Giewont <span class="credit-tracks">7, 12</span></dd></div>
+            <div><dt>Vocal III</dt><dd>Malwina Kalińska <span class="credit-tracks">7, 12</span></dd></div>
+            <div><dt>Voice-over</dt><dd>Paul Burrows <span class="credit-tracks">1</span></dd></div>
+            <div><dt>Flute</dt><dd>Luisa Bressan <span class="credit-tracks">3, 4, 5, 7, 12</span></dd></div>
+            <div><dt>Clarinet in B-flat</dt><dd>Jarosław Zawadzki <span class="credit-tracks">9</span></dd></div>
+            <div><dt>Violin</dt><dd>Yukiko Kuhara <span class="credit-tracks">1, 2, 4, 6, 7, 12</span></dd></div>
+            <div><dt>Cello I</dt><dd>Mark Serkin <span class="credit-tracks">1, 2, 4, 6, 7, 10, 11, 12</span></dd></div>
+            <div><dt>Cello II</dt><dd>Christopher Hoffman <span class="credit-tracks">6, 9</span></dd></div>
+            <div><dt>Horn in F I</dt><dd>Meredith G. Moore <span class="credit-tracks">6, 12</span></dd></div>
+            <div><dt>Horn in F II</dt><dd>Kamil Patora <span class="credit-tracks">6, 7, 12</span></dd></div>
+            <div><dt>Trumpet in B-flat, C and auxiliary percussion</dt><dd>Michał Wojnarski <span class="credit-tracks">6, 7, 9, 12</span></dd></div>
+            <div><dt>Trombone I</dt><dd>Calvin Chang <span class="credit-tracks">7</span></dd></div>
+            <div><dt>Trombone I, II and bass trombone</dt><dd>Maciej Chyży <span class="credit-tracks">6, 7, 12</span></dd></div>
+            <div><dt>Hammond organ</dt><dd>John Matarazzo <span class="credit-tracks">4, 6, 7, 9, 12</span></dd></div>
+            <div><dt>Grand piano</dt><dd>Albert Newberry <span class="credit-tracks">6, 7, 9, 11, 12</span></dd></div>
+            <div><dt>Keyboards</dt><dd>Youmei Cai <span class="credit-tracks">1, 4, 6, 7, 12</span></dd></div>
+            <div><dt>Harmonica</dt><dd>Paweł Stus <span class="credit-tracks">9</span></dd></div>
+            <div><dt>Classical guitar</dt><dd>Phil Goldenberg <span class="credit-tracks">8, 15</span></dd></div>
+            <div><dt>Electric bass</dt><dd>Hwansu Kang <span class="credit-tracks">1, 5, 7, 9, 12</span></dd></div>
+            <div><dt>Tabla</dt><dd>Brian Shankar Adler <span class="credit-tracks">12</span></dd></div>
+            <div><dt>Drum kit, percussion, timpani and auxiliary percussion</dt><dd>Michael Larocca <span class="credit-tracks">1, 2, 5, 7, 9, 12</span></dd></div>
+            <div><dt>Electric and acoustic guitars, keyboards, synthesizers, programming, auxiliary percussion, background vocals</dt><dd>Bartosz Lasecki <span class="credit-tracks">1–12</span></dd></div>
+          </dl>
+          <h3>Sections</h3>
+          <dl>
+            <div><dt>Vocal trio</dt><dd>Barbara Gąsienica-Giewont, Malwina Kalińska, Klara Zaczkowska <span class="credit-tracks">1, 2, 4, 6, 7, 12</span></dd></div>
+            <div><dt>Brass section</dt><dd>Meredith G. Moore, Kamil Patora, Michał Wojnarski, Calvin Chang, Maciej Chyży <span class="credit-tracks">6, 7, 12</span></dd></div>
+            <div><dt>String section</dt><dd>Yukiko Kuhara, Joachim Łuczak, Mark Serkin, Christopher Hoffman, Kamila Wyrzykowska <span class="credit-tracks">1, 2, 4, 6, 7, 12</span></dd></div>
+          </dl>
+          <h3>Bonus tracks</h3>
+          <dl>
+            <div><dt>Sonatina for Violin and Piano (live)</dt><dd>Lucy Voin (violin), Adam Ali (piano)</dd></div>
+            <div><dt>Deranged Etude for Solo Piano (live)</dt><dd>Jihwan Yoon</dd></div>
+            <div><dt>Smear</dt><dd>Phil Goldenberg</dd></div>
+          </dl>
+          <h3>Recorded at</h3>
+          <dl>
+            <div><dt>All About That Studio, Airmont, NY</dt><dd>Engineers: Bartosz Lasecki, Samuel Rubinstein</dd></div>
+            <div><dt>Studio7, Piaseczno, Poland</dt><dd>Engineer: Michał Wróblewski</dd></div>
+            <div><dt>Dreamland Recording Studio, Hurley, NY</dt><dd>Engineer: Ken Helmlinger</dd></div>
+            <div><dt>Rosewood Recording Studio, Provo, UT</dt><dd>Engineer: Guy Randle</dd></div>
+          </dl>
+          <h3>Art</h3>
+          <dl>
+            <div><dt>Cover art and CD design</dt><dd>ratalianak (Natalia Rak)</dd></div>
+          </dl>
+      </div>
+    </section>
   </main>
 
   <!-- footer content comes from footer.js (shared by all pages) -->
@@ -100,5 +376,20 @@
     <p class="footer-copy">&copy; Bartosz Lasecki</p>
   </footer>
   <script src="/footer.js?v=14"></script>
+  <script>
+    // The boot sequence starts short; the button opens the rest and closes it again
+    const boot = document.getElementById("boot");
+    const more = document.querySelector(".boot-more");
+    boot.classList.add("is-short");
+    more.classList.add("is-on");
+    more.addEventListener("click", () => {
+      const short = boot.classList.toggle("is-short");
+      more.querySelector(".boot-word").textContent = short ? "Continue" : "Collapse";
+      more.setAttribute("aria-expanded", String(!short));
+      more.setAttribute("aria-label", short ? "Show the whole text" : "Show less text");
+      // after closing, go back to where the text starts, so nobody ends up lost further down the page
+      if (short) boot.scrollIntoView({ block: "center" });
+    });
+  </script>
 </body>
 </html>
