@@ -704,7 +704,7 @@ section[id] { scroll-margin-top: 2rem; }
 .card-links a:focus-visible { color: var(--text); border-color: var(--text); }
 
 /* Sections fade in as you scroll (only when JavaScript is on) */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--ease); }
+.js .reveal { opacity: .01; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Pop-up video player ---------- */
@@ -1261,18 +1261,18 @@ button.pill-link:hover, button.pill-link:focus-visible { background: var(--text)
 }
 
 /* ---------- Motion ---------- */
-/* starts at 1%, not 0%: looks the same, but Google can then measure how fast the photo appears */
+/* all three start at 1%, not 0%: looks the same, but Google can then measure how fast the page appears (it skips invisible text and pictures) */
 @keyframes photo-in {
   from { opacity: .01; transform: scale(1.04); }
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: .01; transform: translateY(12px); }
   to   { opacity: 1; transform: none; }
 }
 
 @keyframes fade {
-  from { opacity: 0; }
+  from { opacity: .01; }
   to   { opacity: 1; }
 }
 
