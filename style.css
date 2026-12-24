@@ -367,6 +367,11 @@ a:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
   .contact-row h2 { padding-top: 0; }
 }
 
+/* Live page: past performances, in the same rows */
+.past { margin-top: clamp(3rem, 8vh, 4.5rem); animation-delay: .7s; }
+.past .who { text-wrap: balance; }
+.past-where { margin-top: .45rem; font-size: 1rem; line-height: 1.65; color: var(--soft); }
+
 /* ---------- Works page ---------- */
 html { scroll-behavior: smooth; }
 

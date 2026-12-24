@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live | Bartosz Lasecki</title>
-  <meta name="description" content="Concerts and live dates from composer and producer Bartosz Lasecki.">
+  <meta name="description" content="Concerts and live dates from composer and producer Bartosz Lasecki, and performances of his music at places like Symphony Space in New York.">
   <link rel="canonical" href="https://bartoszlasecki.com/live">
   <meta name="theme-color" content="#050506">
   <!-- AI training: rights reserved (machine-readable, see /ai-statement and /.well-known/tdmrep.json) -->
@@ -35,7 +35,16 @@
     "@type": "WebPage",
     "url": "https://bartoszlasecki.com/live",
     "name": "Bartosz Lasecki live",
-    "about": { "@id": "https://bartoszlasecki.com/#person", "@type": "Person", "name": "Bartosz Lasecki" }
+    "about": { "@id": "https://bartoszlasecki.com/#person", "@type": "Person", "name": "Bartosz Lasecki" },
+    "mentions": [
+      {
+        "@type": "MusicComposition",
+        "name": "Smear",
+        "composer": { "@id": "https://bartoszlasecki.com/#person", "@type": "Person", "name": "Bartosz Lasecki" }
+      },
+      { "@type": "Person", "name": "Samuel Rubinstein", "url": "https://www.instagram.com/samrubinsteinguitar/" },
+      { "@type": "MusicVenue", "name": "Symphony Space", "url": "https://www.symphonyspace.org/", "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" } }
+    ]
   }
   </script>
 
@@ -62,7 +71,7 @@
 
   <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 
@@ -91,6 +100,20 @@
         <p class="lead">No concerts at the moment.</p>
         <p>A live show is in the works. Join the <a class="to-signup" href="#site-footer">mailing list</a> to hear when there are dates.</p>
       </main>
+
+      <!-- Performances of his music by others, newest first: one .contact-row each (same rows as on Contact) -->
+      <section class="contact-list past" aria-label="Past performances">
+        <div class="contact-row" data-count="Smear at Symphony Space">
+          <h2>Past</h2>
+          <div>
+            <p class="who">“Smear” for classical guitar, played by Samuel Rubinstein</p>
+            <p class="past-where">Symphony Space, New York<br>
+            Starobin International Guitar Festival<br>
+            November 2, 2018</p>
+            <a class="email-link" href="https://www.youtube.com/watch?v=OSrpho-HTYU" target="_blank" rel="noopener" data-video="OSrpho-HTYU" aria-label="Watch Samuel Rubinstein play Smear on YouTube">Watch <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
