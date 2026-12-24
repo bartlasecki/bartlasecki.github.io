@@ -704,8 +704,9 @@ section[id] { scroll-margin-top: 2rem; }
 .card-links a:focus-visible { color: var(--text); border-color: var(--text); }
 
 /* Sections fade in as you scroll (only when JavaScript is on) */
-.js .reveal { opacity: .01; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--ease); }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
+.js #solo:not(.in) { opacity: .01; }   /* the first section, on screen right away: 1%, so Google can measure how fast the album cover appears */
 
 /* ---------- Pop-up video player ---------- */
 .viewer {
