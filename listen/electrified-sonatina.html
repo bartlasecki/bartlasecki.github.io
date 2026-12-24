@@ -32,56 +32,483 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicAlbum",
-    "name": "Electrified Sonatina",
-    "url": "https://bartoszlasecki.com/listen/electrified-sonatina",
-    "image": "https://bartoszlasecki.com/images/works/release-electrified-sonatina.jpg",
-    "datePublished": "2025-02-14",
-    "byArtist": {
-      "@type": "Person",
-      "@id": "https://bartoszlasecki.com/#person",
-      "name": "Bartosz Lasecki",
-      "url": "https://bartoszlasecki.com/"
-    },
-    "sameAs": [
-      "https://open.spotify.com/album/6jIXrnEQ0HsvPthcfyBu2m",
-      "https://music.apple.com/us/album/electrified-sonatina-ep/1790702236",
-      "https://www.youtube.com/watch?v=nUMERivPrOY",
-      "https://soundcloud.com/bartoszlasecki/sets/electrified-sonatina",
-      "https://tidal.com/browse/album/411812850",
-      "https://www.deezer.com/album/698070921",
-      "https://www.pandora.com/artist/bartosz-lasecki/electrified-sonatina/AL323k24j7pl769",
-      "https://bartoszlasecki.bandcamp.com/album/electrified-sonatina-ep"
-    ],
-    "numTracks": 4,
-    "track": [
+    "@graph": [
       {
-        "@type": "MusicRecording",
-        "position": 1,
+        "@type": "MusicAlbum",
+        "@id": "https://bartoszlasecki.com/listen/electrified-sonatina#release",
         "name": "Electrified Sonatina",
-        "duration": "PT9M16S",
-        "isrcCode": "QZBE92300006"
+        "url": "https://bartoszlasecki.com/listen/electrified-sonatina",
+        "image": "https://bartoszlasecki.com/images/works/release-electrified-sonatina.jpg",
+        "datePublished": "2025-02-14",
+        "byArtist": {
+          "@type": "Person",
+          "@id": "https://bartoszlasecki.com/#person",
+          "name": "Bartosz Lasecki",
+          "url": "https://bartoszlasecki.com/"
+        },
+        "sameAs": [
+          "https://open.spotify.com/album/6jIXrnEQ0HsvPthcfyBu2m",
+          "https://music.apple.com/us/album/electrified-sonatina-ep/1790702236",
+          "https://www.youtube.com/watch?v=nUMERivPrOY",
+          "https://soundcloud.com/bartoszlasecki/sets/electrified-sonatina",
+          "https://tidal.com/browse/album/411812850",
+          "https://www.deezer.com/album/698070921",
+          "https://www.pandora.com/artist/bartosz-lasecki/electrified-sonatina/AL323k24j7pl769",
+          "https://bartoszlasecki.bandcamp.com/album/electrified-sonatina-ep",
+          "https://musicbrainz.org/release/cbf43655-f56d-4e48-9da1-e36748ac507c",
+          "https://www.discogs.com/release/32835102"
+        ],
+        "numTracks": 4,
+        "albumReleaseType": "https://schema.org/EPRelease",
+        "albumRelease": {
+          "@type": "MusicRelease",
+          "name": "Electrified Sonatina",
+          "datePublished": "2025-02-14",
+          "recordLabel": {
+            "@type": "Organization",
+            "name": "All About That Records"
+          },
+          "catalogNumber": "AATR0015",
+          "gtin12": "198937480672"
+        },
+        "track": [
+          {
+            "@type": "MusicRecording",
+            "position": 1,
+            "name": "Electrified Sonatina",
+            "duration": "PT9M16S",
+            "isrcCode": "QZBE92300006",
+            "recordingOf": {
+              "@type": "MusicComposition",
+              "name": "Electrified Sonatina",
+              "composer": {
+                "@type": "Person",
+                "@id": "https://bartoszlasecki.com/#person",
+                "name": "Bartosz Lasecki",
+                "url": "https://bartoszlasecki.com/"
+              },
+              "iswcCode": "T-319.403.735-5"
+            }
+          },
+          {
+            "@type": "MusicRecording",
+            "position": 2,
+            "name": "Electrified Sonatina (radio edit)",
+            "duration": "PT3M42S",
+            "isrcCode": "QZBE92500016",
+            "recordingOf": {
+              "@type": "MusicComposition",
+              "name": "Electrified Sonatina",
+              "composer": {
+                "@type": "Person",
+                "@id": "https://bartoszlasecki.com/#person",
+                "name": "Bartosz Lasecki",
+                "url": "https://bartoszlasecki.com/"
+              },
+              "iswcCode": "T-319.403.735-5"
+            }
+          },
+          {
+            "@type": "MusicRecording",
+            "position": 3,
+            "name": "Sonatina for Violin and Piano",
+            "duration": "PT10M7S",
+            "isrcCode": "QZBE92300013",
+            "recordingOf": {
+              "@type": "MusicComposition",
+              "name": "Sonatina for Violin and Piano",
+              "composer": {
+                "@type": "Person",
+                "@id": "https://bartoszlasecki.com/#person",
+                "name": "Bartosz Lasecki",
+                "url": "https://bartoszlasecki.com/"
+              },
+              "iswcCode": "T-923.348.219-4"
+            }
+          },
+          {
+            "@type": "MusicRecording",
+            "position": 4,
+            "name": "Sonatina for Violin and Piano (radio edit)",
+            "duration": "PT4M5S",
+            "isrcCode": "QZBE92500017",
+            "recordingOf": {
+              "@type": "MusicComposition",
+              "name": "Sonatina for Violin and Piano",
+              "composer": {
+                "@type": "Person",
+                "@id": "https://bartoszlasecki.com/#person",
+                "name": "Bartosz Lasecki",
+                "url": "https://bartoszlasecki.com/"
+              },
+              "iswcCode": "T-923.348.219-4"
+            }
+          }
+        ],
+        "contributor": [
+          {
+            "@type": "Role",
+            "roleName": "Written, composed and produced",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Music director, orchestration and sound design",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Guy Randle"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Albert Newberry",
+              "url": "https://www.albertnewberrymusic.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Sound engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal coach",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal coach",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mixing engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mastering engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Zino Mikorey",
+              "url": "https://www.zinomikorey.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cover art",
+            "contributor": {
+              "@type": "Person",
+              "name": "Ratalianak",
+              "url": "https://www.instagram.com/ratalianak_/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal ensemble",
+            "contributor": {
+              "@type": "Person",
+              "name": "Barbara Gąsienica-Giewont"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal ensemble",
+            "contributor": {
+              "@type": "Person",
+              "name": "Malwina Kalińska"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal ensemble",
+            "contributor": {
+              "@type": "Person",
+              "name": "Klara Zaczkowska"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Violin",
+            "contributor": {
+              "@type": "Person",
+              "name": "Yukiko Kuhara",
+              "url": "https://hartfordsymphony.org/musicians/yukiko-kuhara/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Violin",
+            "contributor": {
+              "@type": "Person",
+              "name": "Joachim Łuczak"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Viola",
+            "contributor": {
+              "@type": "Person",
+              "name": "Joachim Łuczak"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Mark Serkin",
+              "url": "https://serkincello.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Kamila Wyrzykowska"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Christopher Hoffman",
+              "url": "https://www.christopherhoffman.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Horn",
+            "contributor": {
+              "@type": "Person",
+              "name": "Meredith G. Moore",
+              "url": "https://www.meredithplayshorn.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Horn",
+            "contributor": {
+              "@type": "Person",
+              "name": "Kamil Patora"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Trumpet",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wojnarski"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Trombone",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maciej Chyży"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Bass trombone",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maciej Chyży"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Hammond organ",
+            "contributor": {
+              "@type": "Person",
+              "name": "John Matarazzo"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Piano",
+            "contributor": {
+              "@type": "Person",
+              "name": "Albert Newberry",
+              "url": "https://www.albertnewberrymusic.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Keyboards",
+            "contributor": {
+              "@type": "Person",
+              "name": "Youmei Cai"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Keyboards",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Percussion",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wojnarski"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Synthesizer and programming",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Music director",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording and sound engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mastering engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Reuben Cohen",
+              "url": "https://lurssenmastering.com/reuben-cohen/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mastering engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Violin",
+            "contributor": {
+              "@type": "Person",
+              "name": "Lucy Voin",
+              "url": "https://www.lucyvoin.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Piano",
+            "contributor": {
+              "@type": "Person",
+              "name": "Adam Ali"
+            }
+          }
+        ]
       },
       {
-        "@type": "MusicRecording",
-        "position": 2,
-        "name": "Electrified Sonatina (radio edit)",
-        "duration": "PT3M42S",
-        "isrcCode": "QZBE92500016"
-      },
-      {
-        "@type": "MusicRecording",
-        "position": 3,
-        "name": "Sonatina for Violin and Piano",
-        "duration": "PT10M7S",
-        "isrcCode": "QZBE92300013"
-      },
-      {
-        "@type": "MusicRecording",
-        "position": 4,
-        "name": "Sonatina for Violin and Piano (radio edit)",
-        "duration": "PT4M5S",
-        "isrcCode": "QZBE92500017"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Works",
+            "item": "https://bartoszlasecki.com/works"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Electrified Sonatina",
+            "item": "https://bartoszlasecki.com/listen/electrified-sonatina"
+          }
+        ]
       }
     ]
   }
@@ -90,7 +517,7 @@
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="stylesheet" href="/style.css?v=43">
 </head>
 <body>
 
@@ -151,37 +578,45 @@
       <div class="credits">
           <h3>Electrified Sonatina</h3>
           <dl>
-            <div><dt>Written, composed, directed and produced</dt><dd>Bartosz Lasecki</dd></div>
-            <div><dt>Recording engineers</dt><dd>Michał Wróblewski, Bartosz Lasecki, Guy Randle, Albert Newberry</dd></div>
+            <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Music director, orchestration and sound design</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Recording engineers</dt><dd>Bartosz Lasecki, Michał Wróblewski, Guy Randle, Albert Newberry</dd></div>
             <div><dt>Sound engineer</dt><dd>Bartosz Lasecki</dd></div>
             <div><dt>Vocal engineer</dt><dd>Michał Wróblewski</dd></div>
             <div><dt>Vocal coaches</dt><dd>Michał Wróblewski, Bartosz Lasecki</dd></div>
-            <div><dt>Mix</dt><dd><a href="https://michwroblewski.com/" target="_blank" rel="noopener">Michał Wróblewski</a></dd></div>
-            <div><dt>Mastering</dt><dd><a href="https://www.zinomikorey.com/" target="_blank" rel="noopener">Zino Mikorey</a></dd></div>
-            <div><dt>Music director, orchestration and sound design</dt><dd>Bartosz Lasecki</dd></div>
-            <div><dt>Graphic design</dt><dd><a href="https://www.instagram.com/ratalianak_/" target="_blank" rel="noopener">Ratalianak</a></dd></div>
+            <div><dt>Mixing engineer</dt><dd><a href="https://michwroblewski.com/" target="_blank" rel="noopener">Michał Wróblewski</a></dd></div>
+            <div><dt>Mastering engineer</dt><dd><a href="https://www.zinomikorey.com/" target="_blank" rel="noopener">Zino Mikorey</a></dd></div>
+            <div><dt>Cover art</dt><dd><a href="https://www.instagram.com/ratalianak_/" target="_blank" rel="noopener">Ratalianak</a></dd></div>
             <div><dt>Vocal ensemble</dt><dd>Barbara Gąsienica-Giewont, Malwina Kalińska, Klara Zaczkowska</dd></div>
             <div><dt>Violin</dt><dd><a href="https://hartfordsymphony.org/musicians/yukiko-kuhara/" target="_blank" rel="noopener">Yukiko Kuhara</a>, Joachim Łuczak</dd></div>
             <div><dt>Viola</dt><dd>Joachim Łuczak</dd></div>
             <div><dt>Cello</dt><dd><a href="https://serkincello.com/" target="_blank" rel="noopener">Mark Serkin</a>, Kamila Wyrzykowska, <a href="https://www.christopherhoffman.com/" target="_blank" rel="noopener">Christopher Hoffman</a></dd></div>
             <div><dt>Horn</dt><dd><a href="https://www.meredithplayshorn.com/" target="_blank" rel="noopener">Meredith G. Moore</a>, Kamil Patora</dd></div>
-            <div><dt>Trumpet and percussion</dt><dd>Michał Wojnarski</dd></div>
-            <div><dt>Trombone and bass trombone</dt><dd>Maciej Chyży</dd></div>
-            <div><dt>Piano</dt><dd><a href="https://www.albertnewberrymusic.com/" target="_blank" rel="noopener">Albert Newberry</a></dd></div>
+            <div><dt>Trumpet</dt><dd>Michał Wojnarski</dd></div>
+            <div><dt>Trombone</dt><dd>Maciej Chyży</dd></div>
+            <div><dt>Bass trombone</dt><dd>Maciej Chyży</dd></div>
             <div><dt>Hammond organ</dt><dd>John Matarazzo</dd></div>
+            <div><dt>Piano</dt><dd><a href="https://www.albertnewberrymusic.com/" target="_blank" rel="noopener">Albert Newberry</a></dd></div>
             <div><dt>Keyboards</dt><dd>Youmei Cai, Bartosz Lasecki</dd></div>
+            <div><dt>Percussion</dt><dd>Michał Wojnarski</dd></div>
             <div><dt>Synthesizer and programming</dt><dd>Bartosz Lasecki</dd></div>
+          </dl>
+          <h3>Recorded at (Electrified Sonatina)</h3>
+          <dl>
+            <div><dt>All About That Studio, Airmont, NY</dt><dd>Engineer: Bartosz Lasecki</dd></div>
+            <div><dt>Studio7, Piaseczno, Poland</dt><dd>Engineer: Michał Wróblewski</dd></div>
+            <div><dt><a href="https://rosewoodrecording.com/" target="_blank" rel="noopener">Rosewood Recording Studio</a>, Provo, UT</dt><dd>Engineer: Guy Randle</dd></div>
           </dl>
           <h3>Sonatina for Violin and Piano</h3>
           <dl>
+            <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Music director</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Recording and sound engineer</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Mixing engineer</dt><dd>Michał Wróblewski</dd></div>
+            <div><dt>Mastering engineers</dt><dd><a href="https://lurssenmastering.com/reuben-cohen/" target="_blank" rel="noopener">Reuben Cohen</a>, Michał Wróblewski</dd></div>
+            <div><dt>Cover art</dt><dd>Ratalianak</dd></div>
             <div><dt>Violin</dt><dd><a href="https://www.lucyvoin.com/" target="_blank" rel="noopener">Lucy Voin</a></dd></div>
             <div><dt>Piano</dt><dd>Adam Ali</dd></div>
-            <div><dt>Written, composed, directed and produced</dt><dd>Bartosz Lasecki</dd></div>
-            <div><dt>Recording and sound engineer</dt><dd>Bartosz Lasecki</dd></div>
-            <div><dt>Music director</dt><dd>Bartosz Lasecki</dd></div>
-            <div><dt>Mix</dt><dd>Michał Wróblewski</dd></div>
-            <div><dt>Mastering</dt><dd><a href="https://lurssenmastering.com/reuben-cohen/" target="_blank" rel="noopener">Reuben Cohen</a>, Michał Wróblewski</dd></div>
-            <div><dt>Graphic design</dt><dd>Ratalianak</dd></div>
           </dl>
       </div>
     </section>

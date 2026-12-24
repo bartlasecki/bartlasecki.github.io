@@ -32,41 +32,292 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicRecording",
-    "name": "II. Nimbostratus",
-    "url": "https://bartoszlasecki.com/listen/nimbostratus",
-    "image": "https://bartoszlasecki.com/images/works/release-nimbostratus.jpg",
-    "datePublished": "2023-09-15",
-    "byArtist": {
-      "@type": "Person",
-      "@id": "https://bartoszlasecki.com/#person",
-      "name": "Bartosz Lasecki",
-      "url": "https://bartoszlasecki.com/"
-    },
-    "sameAs": [
-      "https://open.spotify.com/track/5EHskxMddJK9t9kTN71XKn",
-      "https://music.apple.com/us/album/ii-nimbostratus/1702930945?i=1702930951",
-      "https://www.youtube.com/watch?v=oji_aqTvJs8",
-      "https://soundcloud.com/bartoszlasecki/ii-nimbostratus-1",
-      "https://tidal.com/browse/track/311222855",
-      "https://www.deezer.com/track/2414374275",
-      "https://www.pandora.com/TR:102033823",
-      "https://bartoszlasecki.bandcamp.com/track/ii-nimbostratus-4"
-    ],
-    "duration": "PT3M45S",
-    "isrcCode": "QZBE92300004",
-    "inAlbum": {
-      "@type": "MusicAlbum",
-      "name": "<an>android/among.the<clouds>",
-      "url": "https://bartoszlasecki.com/listen/android-among-the-clouds"
-    }
+    "@graph": [
+      {
+        "@type": "MusicRecording",
+        "@id": "https://bartoszlasecki.com/listen/nimbostratus#release",
+        "name": "II. Nimbostratus",
+        "url": "https://bartoszlasecki.com/listen/nimbostratus",
+        "image": "https://bartoszlasecki.com/images/works/release-nimbostratus.jpg",
+        "datePublished": "2023-09-15",
+        "byArtist": {
+          "@type": "Person",
+          "@id": "https://bartoszlasecki.com/#person",
+          "name": "Bartosz Lasecki",
+          "url": "https://bartoszlasecki.com/"
+        },
+        "sameAs": [
+          "https://open.spotify.com/track/5EHskxMddJK9t9kTN71XKn",
+          "https://music.apple.com/us/album/ii-nimbostratus/1702930945?i=1702930951",
+          "https://www.youtube.com/watch?v=oji_aqTvJs8",
+          "https://soundcloud.com/bartoszlasecki/ii-nimbostratus-1",
+          "https://tidal.com/browse/track/311222855",
+          "https://www.deezer.com/track/2414374275",
+          "https://www.pandora.com/TR:102033823",
+          "https://bartoszlasecki.bandcamp.com/track/ii-nimbostratus-4",
+          "https://musicbrainz.org/recording/544a33e7-555d-42fa-9039-894846904cfb",
+          "https://www.discogs.com/release/27867168"
+        ],
+        "duration": "PT3M45S",
+        "recordingOf": {
+          "@type": "MusicComposition",
+          "name": "II. Nimbostratus",
+          "composer": {
+            "@type": "Person",
+            "@id": "https://bartoszlasecki.com/#person",
+            "name": "Bartosz Lasecki",
+            "url": "https://bartoszlasecki.com/"
+          },
+          "iswcCode": "T-319.402.291-4"
+        },
+        "isrcCode": "QZBE92300004",
+        "inAlbum": {
+          "@type": "MusicAlbum",
+          "@id": "https://bartoszlasecki.com/listen/android-among-the-clouds#release",
+          "name": "<an>android/among.the<clouds>",
+          "url": "https://bartoszlasecki.com/listen/android-among-the-clouds"
+        },
+        "contributor": [
+          {
+            "@type": "Role",
+            "roleName": "Written, composed and produced",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Music director, orchestration and sound design",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Samuel Rubinstein",
+              "url": "https://www.instagram.com/samrubinsteinguitar/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Guy Randle"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Sound engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mixing engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mastering engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Zino Mikorey",
+              "url": "https://www.zinomikorey.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cover art",
+            "contributor": {
+              "@type": "Person",
+              "name": "Ratalianak",
+              "url": "https://www.instagram.com/ratalianak_/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal ensemble",
+            "contributor": {
+              "@type": "Person",
+              "name": "Barbara Gąsienica-Giewont"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal ensemble",
+            "contributor": {
+              "@type": "Person",
+              "name": "Malwina Kalińska"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocal ensemble",
+            "contributor": {
+              "@type": "Person",
+              "name": "Klara Zaczkowska"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Flute",
+            "contributor": {
+              "@type": "Person",
+              "name": "Luisa Bressan",
+              "url": "https://www.instagram.com/luisa__mei/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Violin",
+            "contributor": {
+              "@type": "Person",
+              "name": "Yukiko Kuhara",
+              "url": "https://hartfordsymphony.org/musicians/yukiko-kuhara/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Violin",
+            "contributor": {
+              "@type": "Person",
+              "name": "Joachim Łuczak"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Viola",
+            "contributor": {
+              "@type": "Person",
+              "name": "Joachim Łuczak"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Mark Serkin",
+              "url": "https://serkincello.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Kamila Wyrzykowska"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Hammond organ",
+            "contributor": {
+              "@type": "Person",
+              "name": "John Matarazzo"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Keyboards",
+            "contributor": {
+              "@type": "Person",
+              "name": "Youmei Cai"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Keyboards",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Synthesizer, programming and field recording",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Works",
+            "item": "https://bartoszlasecki.com/works"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "II. Nimbostratus",
+            "item": "https://bartoszlasecki.com/listen/nimbostratus"
+          }
+        ]
+      }
+    ]
   }
   </script>
 
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="stylesheet" href="/style.css?v=43">
 </head>
 <body>
 
@@ -127,24 +378,30 @@
           <h3>Production</h3>
           <dl>
             <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Music director, orchestration and sound design</dt><dd>Bartosz Lasecki</dd></div>
             <div><dt>Recording engineers</dt><dd>Bartosz Lasecki, Michał Wróblewski, <a href="https://www.instagram.com/samrubinsteinguitar/" target="_blank" rel="noopener">Samuel Rubinstein</a>, Guy Randle</dd></div>
             <div><dt>Sound engineer</dt><dd>Bartosz Lasecki</dd></div>
             <div><dt>Vocal engineer</dt><dd>Michał Wróblewski</dd></div>
-            <div><dt>Mix</dt><dd><a href="https://michwroblewski.com/" target="_blank" rel="noopener">Michał Wróblewski</a></dd></div>
-            <div><dt>Mastering</dt><dd><a href="https://www.zinomikorey.com/" target="_blank" rel="noopener">Zino Mikorey</a></dd></div>
-            <div><dt>Music director, orchestration, programming and sound design</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Mixing engineer</dt><dd><a href="https://michwroblewski.com/" target="_blank" rel="noopener">Michał Wróblewski</a></dd></div>
+            <div><dt>Mastering engineer</dt><dd><a href="https://www.zinomikorey.com/" target="_blank" rel="noopener">Zino Mikorey</a></dd></div>
             <div><dt>Cover art</dt><dd><a href="https://www.instagram.com/ratalianak_/" target="_blank" rel="noopener">Ratalianak</a></dd></div>
           </dl>
           <h3>Performers</h3>
           <dl>
-            <div><dt>Flute</dt><dd><a href="https://www.instagram.com/luisa__mei/" target="_blank" rel="noopener">Luisa Bressan</a></dd></div>
             <div><dt>Vocal ensemble</dt><dd>Barbara Gąsienica-Giewont, Malwina Kalińska, Klara Zaczkowska</dd></div>
+            <div><dt>Flute</dt><dd><a href="https://www.instagram.com/luisa__mei/" target="_blank" rel="noopener">Luisa Bressan</a></dd></div>
             <div><dt>Violin</dt><dd><a href="https://hartfordsymphony.org/musicians/yukiko-kuhara/" target="_blank" rel="noopener">Yukiko Kuhara</a>, Joachim Łuczak</dd></div>
             <div><dt>Viola</dt><dd>Joachim Łuczak</dd></div>
             <div><dt>Cello</dt><dd><a href="https://serkincello.com/" target="_blank" rel="noopener">Mark Serkin</a>, Kamila Wyrzykowska</dd></div>
             <div><dt>Hammond organ</dt><dd>John Matarazzo</dd></div>
             <div><dt>Keyboards</dt><dd>Youmei Cai, Bartosz Lasecki</dd></div>
-            <div><dt>Synthesizer and field recording</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Synthesizer, programming and field recording</dt><dd>Bartosz Lasecki</dd></div>
+          </dl>
+          <h3>Recorded at</h3>
+          <dl>
+            <div><dt>All About That Studio, Airmont, NY</dt><dd>Engineers: Bartosz Lasecki, Samuel Rubinstein</dd></div>
+            <div><dt>Studio7, Piaseczno, Poland</dt><dd>Engineer: Michał Wróblewski</dd></div>
+            <div><dt><a href="https://rosewoodrecording.com/" target="_blank" rel="noopener">Rosewood Recording Studio</a>, Provo, UT</dt><dd>Engineer: Guy Randle</dd></div>
           </dl>
       </div>
     </section>

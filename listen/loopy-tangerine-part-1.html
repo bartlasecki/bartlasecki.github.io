@@ -32,41 +32,154 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicRecording",
-    "name": "Loopy Tangerine – Part 1",
-    "url": "https://bartoszlasecki.com/listen/loopy-tangerine-part-1",
-    "image": "https://bartoszlasecki.com/images/works/release-loopy-tangerine.jpg",
-    "datePublished": "2024-11-29",
-    "byArtist": {
-      "@type": "Person",
-      "@id": "https://bartoszlasecki.com/#person",
-      "name": "Bartosz Lasecki",
-      "url": "https://bartoszlasecki.com/"
-    },
-    "sameAs": [
-      "https://open.spotify.com/track/57a0JcanVBgL5xnI92Q1qv",
-      "https://music.apple.com/us/album/loopy-tangerine-part-1/1780605042?i=1780605043",
-      "https://www.youtube.com/watch?v=OFv_VaOSh6A",
-      "https://soundcloud.com/bartoszlasecki/loopy-tangerine-part-3",
-      "https://tidal.com/browse/track/398263156",
-      "https://www.deezer.com/track/3080152411",
-      "https://www.pandora.com/TR:141367757",
-      "https://bartoszlasecki.bandcamp.com/track/loopy-tangerine-part-1-3"
-    ],
-    "duration": "PT4M31S",
-    "isrcCode": "QZBE92300010",
-    "inAlbum": {
-      "@type": "MusicAlbum",
-      "name": "<an>android/among.the<clouds>",
-      "url": "https://bartoszlasecki.com/listen/android-among-the-clouds"
-    }
+    "@graph": [
+      {
+        "@type": "MusicRecording",
+        "@id": "https://bartoszlasecki.com/listen/loopy-tangerine-part-1#release",
+        "name": "Loopy Tangerine – Part 1",
+        "url": "https://bartoszlasecki.com/listen/loopy-tangerine-part-1",
+        "image": "https://bartoszlasecki.com/images/works/release-loopy-tangerine.jpg",
+        "datePublished": "2024-11-29",
+        "byArtist": {
+          "@type": "Person",
+          "@id": "https://bartoszlasecki.com/#person",
+          "name": "Bartosz Lasecki",
+          "url": "https://bartoszlasecki.com/"
+        },
+        "sameAs": [
+          "https://open.spotify.com/track/57a0JcanVBgL5xnI92Q1qv",
+          "https://music.apple.com/us/album/loopy-tangerine-part-1/1780605042?i=1780605043",
+          "https://www.youtube.com/watch?v=OFv_VaOSh6A",
+          "https://soundcloud.com/bartoszlasecki/loopy-tangerine-part-3",
+          "https://tidal.com/browse/track/398263156",
+          "https://www.deezer.com/track/3080152411",
+          "https://www.pandora.com/TR:141367757",
+          "https://bartoszlasecki.bandcamp.com/track/loopy-tangerine-part-1-3",
+          "https://musicbrainz.org/recording/ddf0face-7943-4a2c-9370-b2daf851082a",
+          "https://www.discogs.com/release/32190138"
+        ],
+        "duration": "PT4M31S",
+        "recordingOf": {
+          "@type": "MusicComposition",
+          "name": "Loopy Tangerine – Part 1",
+          "composer": {
+            "@type": "Person",
+            "@id": "https://bartoszlasecki.com/#person",
+            "name": "Bartosz Lasecki",
+            "url": "https://bartoszlasecki.com/"
+          },
+          "iswcCode": "T-319.402.215-2"
+        },
+        "isrcCode": "QZBE92300010",
+        "inAlbum": {
+          "@type": "MusicAlbum",
+          "@id": "https://bartoszlasecki.com/listen/android-among-the-clouds#release",
+          "name": "<an>android/among.the<clouds>",
+          "url": "https://bartoszlasecki.com/listen/android-among-the-clouds"
+        },
+        "contributor": [
+          {
+            "@type": "Role",
+            "roleName": "Written, composed and produced",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Music director",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording and sound engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mixing engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mastering engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Reuben Cohen",
+              "url": "https://lurssenmastering.com/reuben-cohen/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Mastering engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Michał Wróblewski",
+              "url": "https://michwroblewski.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cover art",
+            "contributor": {
+              "@type": "Person",
+              "name": "Ratalianak",
+              "url": "https://www.instagram.com/ratalianak_/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Mark Serkin",
+              "url": "https://serkincello.com/"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Works",
+            "item": "https://bartoszlasecki.com/works"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Loopy Tangerine – Part 1",
+            "item": "https://bartoszlasecki.com/listen/loopy-tangerine-part-1"
+          }
+        ]
+      }
+    ]
   }
   </script>
 
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="stylesheet" href="/style.css?v=43">
 </head>
 <body>
 
@@ -122,15 +235,22 @@
       </div>
       <h2>Credits</h2>
       <div class="credits">
-          <h3>Music</h3>
+          <h3>Production</h3>
           <dl>
             <div><dt>Written, composed and produced</dt><dd>Bartosz Lasecki</dd></div>
-            <div><dt>Cello</dt><dd><a href="https://serkincello.com/" target="_blank" rel="noopener">Mark Serkin</a></dd></div>
+            <div><dt>Music director</dt><dd>Bartosz Lasecki</dd></div>
             <div><dt>Recording and sound engineer</dt><dd>Bartosz Lasecki</dd></div>
             <div><dt>Mixing engineer</dt><dd><a href="https://michwroblewski.com/" target="_blank" rel="noopener">Michał Wróblewski</a></dd></div>
             <div><dt>Mastering engineers</dt><dd><a href="https://lurssenmastering.com/reuben-cohen/" target="_blank" rel="noopener">Reuben Cohen</a>, Michał Wróblewski</dd></div>
-            <div><dt>Music director</dt><dd>Bartosz Lasecki</dd></div>
             <div><dt>Cover art</dt><dd><a href="https://www.instagram.com/ratalianak_/" target="_blank" rel="noopener">Ratalianak</a></dd></div>
+          </dl>
+          <h3>Performer</h3>
+          <dl>
+            <div><dt>Cello</dt><dd><a href="https://serkincello.com/" target="_blank" rel="noopener">Mark Serkin</a></dd></div>
+          </dl>
+          <h3>Recorded at</h3>
+          <dl>
+            <div><dt>All About That Studio, Airmont, NY</dt><dd>Engineer: Bartosz Lasecki</dd></div>
           </dl>
           <h3>Music video</h3>
           <dl>

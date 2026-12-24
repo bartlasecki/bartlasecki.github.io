@@ -32,31 +32,233 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicRecording",
-    "name": "Waterfall",
-    "url": "https://bartoszlasecki.com/listen/waterfall",
-    "image": "https://bartoszlasecki.com/images/works/collab-somuchso-waterfall.jpg",
-    "datePublished": "2019-02-18",
-    "byArtist": {
-      "@type": "MusicGroup",
-      "name": "somuchso"
-    },
-    "sameAs": [
-      "https://open.spotify.com/track/2c5qgc7bXZ0YGZmvOelUlI",
-      "https://music.apple.com/us/album/waterfall/1453205511?i=1453205514",
-      "https://www.youtube.com/watch?v=33bEVPlPk3E",
-      "https://soundcloud.com/somuchso/waterfall",
-      "https://tidal.com/browse/track/104245055",
-      "https://www.pandora.com/TR:27948370"
-    ],
-    "duration": "PT5M34S"
+    "@graph": [
+      {
+        "@type": "MusicRecording",
+        "@id": "https://bartoszlasecki.com/listen/waterfall#release",
+        "name": "Waterfall",
+        "url": "https://bartoszlasecki.com/listen/waterfall",
+        "image": "https://bartoszlasecki.com/images/works/collab-somuchso-waterfall.jpg",
+        "datePublished": "2019-02-18",
+        "byArtist": {
+          "@type": "MusicGroup",
+          "name": "somuchso",
+          "member": [
+            {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            },
+            {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          ]
+        },
+        "sameAs": [
+          "https://open.spotify.com/track/2c5qgc7bXZ0YGZmvOelUlI",
+          "https://music.apple.com/us/album/waterfall/1453205511?i=1453205514",
+          "https://www.youtube.com/watch?v=33bEVPlPk3E",
+          "https://soundcloud.com/somuchso/waterfall",
+          "https://tidal.com/browse/track/104245055",
+          "https://www.pandora.com/TR:27948370"
+        ],
+        "duration": "PT5M34S",
+        "recordingOf": {
+          "@type": "MusicComposition",
+          "name": "Waterfall",
+          "composer": [
+            {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            },
+            {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          ]
+        },
+        "isrcCode": "QZBE91800081",
+        "contributor": [
+          {
+            "@type": "Role",
+            "roleName": "Writer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Writer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Producer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Producer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording and mixing engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Recording and mixing engineer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "String arrangement and orchestration",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Musical guidance and vocal engineer",
+            "contributor": {
+              "@type": "Person",
+              "name": "Gordon Minette"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Vocals",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Cello",
+            "contributor": {
+              "@type": "Person",
+              "name": "Julie Kim"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Piano",
+            "contributor": {
+              "@type": "Person",
+              "name": "Youmei Cai"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Guitar",
+            "contributor": {
+              "@type": "Person",
+              "name": "Maks Kubis"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Guitar",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Acoustic guitar",
+            "contributor": {
+              "@type": "Person",
+              "name": "Gordon Minette"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Bass guitar",
+            "contributor": {
+              "@type": "Person",
+              "name": "Hwansu Kang",
+              "url": "https://www.instagram.com/kwansu_hang/"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Drums",
+            "contributor": {
+              "@type": "Person",
+              "name": "Krzysztof Koston"
+            }
+          },
+          {
+            "@type": "Role",
+            "roleName": "Synthesizer",
+            "contributor": {
+              "@type": "Person",
+              "@id": "https://bartoszlasecki.com/#person",
+              "name": "Bartosz Lasecki",
+              "url": "https://bartoszlasecki.com/"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Works",
+            "item": "https://bartoszlasecki.com/works"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Waterfall",
+            "item": "https://bartoszlasecki.com/listen/waterfall"
+          }
+        ]
+      }
+    ]
   }
   </script>
 
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- This page is made by .claude/make_listen.py. It sits in a folder, so its addresses start with / -->
-  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="stylesheet" href="/style.css?v=43">
 </head>
 <body>
 
@@ -103,14 +305,28 @@
       </div>
       <h2>Credits</h2>
       <div class="credits">
-          <h3>Music</h3>
-          <dl>
-            <div><dt>Music and lyrics</dt><dd>Bartosz Lasecki, Maks Kubis</dd></div>
-          </dl>
           <h3>Production</h3>
           <dl>
-            <div><dt>Producers</dt><dd>Bartosz Lasecki, Maks Kubis</dd></div>
-            <div><dt>Mixing engineers</dt><dd>Bartosz Lasecki, Maks Kubis</dd></div>
+            <div><dt>Writers</dt><dd>Maks Kubis, Bartosz Lasecki</dd></div>
+            <div><dt>Producers</dt><dd>Maks Kubis, Bartosz Lasecki</dd></div>
+            <div><dt>Recording and mixing engineers</dt><dd>Maks Kubis, Bartosz Lasecki</dd></div>
+            <div><dt>String arrangement and orchestration</dt><dd>Bartosz Lasecki</dd></div>
+            <div><dt>Musical guidance and vocal engineer</dt><dd>Gordon Minette</dd></div>
+          </dl>
+          <h3>Performers</h3>
+          <dl>
+            <div><dt>Vocals</dt><dd>Maks Kubis</dd></div>
+            <div><dt>Cello</dt><dd>Julie Kim</dd></div>
+            <div><dt>Piano</dt><dd>Youmei Cai</dd></div>
+            <div><dt>Guitars</dt><dd>Maks Kubis, Bartosz Lasecki</dd></div>
+            <div><dt>Acoustic guitar</dt><dd>Gordon Minette</dd></div>
+            <div><dt>Bass guitar</dt><dd><a href="https://www.instagram.com/kwansu_hang/" target="_blank" rel="noopener">Hwansu Kang</a></dd></div>
+            <div><dt>Drums</dt><dd>Krzysztof Koston</dd></div>
+            <div><dt>Synthesizer</dt><dd>Bartosz Lasecki</dd></div>
+          </dl>
+          <h3>Music video</h3>
+          <dl>
+            <div><dt>Editor</dt><dd>Mariusz Brozek</dd></div>
           </dl>
       </div>
     </section>
