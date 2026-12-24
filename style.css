@@ -1000,7 +1000,7 @@ button.pill-link:hover, button.pill-link:focus-visible { background: var(--text)
 .credits h3 { padding-top: .28rem; font-size: 1.05rem; font-weight: 400; color: var(--text); break-after: avoid; }
 .credits dl { margin-top: .4rem; }
 .credits dl > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); padding: .28rem 0; break-inside: avoid; }
-.credit-tracks { margin-left: .35rem; font-size: .8rem; color: var(--muted); }
+.credit-tracks { display: inline-block; margin-left: .35rem; font-size: .8rem; white-space: nowrap; color: var(--muted); } /* the numbers stay together on one line */
 .credits-note { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
 
 @media (min-width: 861px) {
@@ -1261,8 +1261,9 @@ button.pill-link:hover, button.pill-link:focus-visible { background: var(--text)
 }
 
 /* ---------- Motion ---------- */
+/* starts at 1%, not 0%: looks the same, but Google can then measure how fast the photo appears */
 @keyframes photo-in {
-  from { opacity: 0; transform: scale(1.04); }
+  from { opacity: .01; transform: scale(1.04); }
 }
 
 @keyframes rise {
