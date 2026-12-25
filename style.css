@@ -1251,14 +1251,13 @@ button.pill-link:hover, button.pill-link:focus-visible { background: var(--text)
 .footer-legal a:focus-visible,
 .footer-legal a[aria-current="page"] { color: var(--text); text-decoration-color: var(--text); }
 
-/* Phones show 9 icons (6 streaming + Instagram, YouTube, TikTok): keep them on one row */
+/* Phones show 9 icons on one row: 6 streaming, a thin line, then Instagram, YouTube, TikTok.
+   38px each, a little narrower on small phones (2.5rem = the side margins, 17px = room for the line) */
 @media (max-width: 560px) {
   .footer-icons { gap: 0; }
-  .footer-icons a { width: 38px; height: 38px; }
-}
-@media (max-width: 400px) {
-  /* 9 x 35px fits on one row even on 360px-wide phones */
-  .footer-icons a { width: 35px; height: 35px; }
+  .footer-icons a { width: min(38px, calc((100vw - 2.5rem - 17px) / 9)); height: 38px; }
+  .footer-icons li:not(.footer-social) + .footer-social { position: relative; margin-left: 17px; }
+  .footer-icons li:not(.footer-social) + .footer-social::before { content: ""; position: absolute; left: -9px; top: 50%; width: 1px; height: 18px; margin-top: -9px; background: rgba(236, 234, 230, .3); }
 }
 
 /* ---------- Motion ---------- */

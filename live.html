@@ -62,27 +62,29 @@
 
   <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=45">
   <style>
-    /* ---------- "Live" is the current view, "Past" under it opens the old concerts ---------- */
+    /* ---------- The two views: the big word says where you are, the small one with the line takes you to the other:
+       "Live" with "Archive" under it, and after a click "Archive" with "<- Live" under it ---------- */
     .split-content { min-width: 0; }
-    .page-title button { display: block; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
-    .page-title button:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
-    .page-title h1 button { cursor: default; transition: color .35s ease; }
-    .is-past h1 button { color: rgba(236, 234, 230, .38); cursor: pointer; }
-    .is-past h1 button:hover { color: rgba(236, 234, 230, .75); }
-
-    .page-title .to-past {
-      position: relative;
-      margin-top: clamp(1.25rem, 3vh, 1.75rem); padding: .4rem 0;
-      font-size: .72rem; font-weight: 400; letter-spacing: .28em; text-transform: uppercase;
-      color: var(--muted);
+    .is-past .page-title h1.optical-l { margin-left: -.012em; }   /* the A starts at the text edge, like the L */
+    .switch {
+      display: none; position: relative;
+      margin-top: clamp(1.25rem, 3vh, 1.75rem); padding: .4rem 0; border: 0; background: none;
+      font: inherit; font-size: .72rem; font-weight: 400; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--muted); cursor: pointer;
       transition: color .25s ease;
     }
-    .to-past::before { content: ""; position: absolute; inset: -.6rem -.75rem; }   /* a bigger area to click and tap */
-    .to-past::after { content: ""; position: absolute; left: 0; right: .28em; bottom: 0; height: 1px; background: currentColor; opacity: .4; transition: opacity .25s ease; }
-    .to-past:hover, .is-past .to-past { color: var(--text); }
-    .to-past:hover::after, .is-past .to-past::after { opacity: 1; }
+    .js .switch { display: block; }
+    .switch::before { content: ""; position: absolute; inset: -.6rem -.75rem; }   /* a bigger area to click and tap */
+    .switch::after { content: ""; position: absolute; left: 0; right: .28em; bottom: 0; height: 1px; background: currentColor; opacity: .4; transition: opacity .25s ease; }
+    .switch:hover, .is-past .switch { color: var(--text); }
+    .is-past .switch::after { opacity: .5; }
+    .switch:hover::after { opacity: 1; }
+    .switch:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
+    .switch svg { width: 1.15em; height: 1.15em; margin-right: .6em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    .back, .is-past .forth { display: none; }
+    .is-past .back { display: inline; }
 
     .prose { margin-top: clamp(1.75rem, 4.5vh, 2.75rem); }
     .js .past { display: none; }
@@ -144,8 +146,8 @@
     /* phones and tablets: the title stays where it is, whether the page below is short or long */
     @media (max-width: 860px) { .split { grid-template-rows: auto 1fr; } }
     @media (max-width: 560px) {
-      .page-title .to-past { font-size: .68rem; letter-spacing: .18em; }
-      .to-past::after { right: .18em; }
+      .switch { font-size: .68rem; letter-spacing: .18em; }
+      .switch::after { right: .18em; }
       .next .year { grid-template-columns: 1fr; }
       .next h2 { padding: 0 0 .8rem; font-size: 2.6rem; }
       .next .show { grid-template-columns: 4.1rem minmax(0, 1fr) auto; column-gap: .75rem; }
@@ -172,8 +174,8 @@
 
     <div class="split-content" id="live">
       <header class="page-title">
-        <h1 class="optical-l"><button type="button" class="to-now" aria-pressed="true">Live</button></h1>
-        <button type="button" class="to-past" aria-pressed="false" aria-controls="past-concerts" aria-label="Past concerts">Past</button>
+        <h1 class="optical-l">Live</h1>
+        <button type="button" class="switch" aria-controls="now past-concerts"><span class="forth">Archive</span><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M9.5 5.5 3 12l6.5 6.5"/></svg>Live</span></button>
       </header>
 
       <main>
@@ -192,7 +194,7 @@
           <p>A live show is in the works. Join the <a class="to-signup" href="#site-footer">mailing list</a> to hear when there are dates.</p>
         </div>
 
-        <!-- Past concerts; where each date comes from: .claude/concerts.md -->
+        <!-- The archive: past concerts; where each date comes from: .claude/concerts.md -->
         <section class="past" id="past-concerts" aria-label="Past concerts">
         <div class="year">
           <h2>2019</h2>
@@ -241,22 +243,26 @@
   <script src="footer.js?v=15"></script>
 
   <script>
-    // "Live" shows the current page, "Past" the old concerts. bartoszlasecki.com/live#past opens them right away.
+    // The small word under the title switches between "Live" and "Archive".
+    // bartoszlasecki.com/live#archive opens the old concerts right away (#past does too, the first name of this address).
     (() => {
-      const page = document.getElementById("live"), live = page.querySelector(".to-now"), past = page.querySelector(".to-past");
+      const page = document.getElementById("live"), title = page.querySelector("h1"), word = page.querySelector(".switch");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
+      const asked = () => /^#(archive|past)$/.test(location.hash);
       const show = (old) => {
         page.classList.toggle("is-past", old);
-        live.setAttribute("aria-pressed", !old);
-        past.setAttribute("aria-pressed", old);
+        title.textContent = old ? "Archive" : "Live";
+        if (old) word.setAttribute("aria-label", "Back to Live"); else word.removeAttribute("aria-label");
       };
-      const go = (old) => {
+      word.addEventListener("click", () => {
+        const old = !page.classList.contains("is-past");
         page.classList.add("switched");
         show(old);
-        history.replaceState(null, "", location.pathname + location.search + (old ? "#past" : ""));
-      };
-      live.addEventListener("click", () => { if (page.classList.contains("is-past")) go(false); });
-      past.addEventListener("click", () => go(!page.classList.contains("is-past")));
-      if (location.hash === "#past") show(true);
+        if (!calm.matches) [title, word].forEach((e) => e.animate({ opacity: [0, 1] }, { duration: 600, easing: "ease-out" }));
+        history.replaceState(null, "", location.pathname + location.search + (old ? "#archive" : ""));
+      });
+      addEventListener("hashchange", () => show(asked()));
+      if (asked()) show(true);
     })();
 
     // "mailing list" goes down to the signup in the footer, ready to type in
