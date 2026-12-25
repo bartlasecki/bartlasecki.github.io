@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Waterfall | somuchso</title>
-  <meta name="description" content="Waterfall, a single by somuchso (2019). Listen on Spotify, Apple Music, YouTube and more. With full credits.">
+  <meta name="description" content="Waterfall, a single by somuchso (2019). Listen on Spotify, Apple Music, YouTube and more. With the video and full credits.">
   <link rel="canonical" href="https://bartoszlasecki.com/listen/waterfall">
   <meta name="theme-color" content="#050506">
   <!-- AI training: rights reserved (machine-readable, see /ai-statement and /.well-known/tdmrep.json) -->
@@ -302,6 +302,7 @@
             <div><dt>Label</dt><dd>All About That Records</dd></div>
             <div><dt>Length</dt><dd>5:34</dd></div>
           </dl>
+          <a class="card release-video" href="https://www.youtube.com/watch?v=33bEVPlPk3E" target="_blank" rel="noopener" data-video="33bEVPlPk3E" data-title="Waterfall" aria-label="Play the music video for Waterfall"><span class="card-media card-media--video"><img src="/images/works/video-waterfall.jpg" alt="Still from the Waterfall music video: a man in a suit with an umbrella on a waterfront, looking at a city skyline" width="1280" height="720" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></span></a>
         </div>
       </div>
       <h2>Credits</h2>
@@ -343,5 +344,32 @@
     <p class="footer-copy">&copy; Bartosz Lasecki</p>
   </footer>
   <script src="/footer.js?v=15"></script>
+
+  <!-- Pop-up video player (same as on works.html) -->
+  <dialog class="viewer" id="viewer" aria-label="Viewer">
+    <button class="viewer-close" type="button" aria-label="Close">&times;</button>
+    <div class="viewer-body"></div>
+  </dialog>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const viewerBody = viewer.querySelector(".viewer-body");
+    viewer.addEventListener("close", () => viewerBody.replaceChildren()); // removes the player, so the video stops
+    viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target === viewerBody) viewer.close(); });
+    document.querySelector("[data-video]").addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const link = e.currentTarget;
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0&modestbranding=1";
+      frame.title = link.dataset.title;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      viewerBody.replaceChildren(frame);
+      viewer.setAttribute("aria-label", link.dataset.title);
+      viewer.showModal();
+    });
+  </script>
 </body>
 </html>
