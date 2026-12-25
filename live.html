@@ -63,6 +63,95 @@
   <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="style.css?v=44">
+  <style>
+    /* ---------- "Live" is the current view, "Past" under it opens the old concerts ---------- */
+    .split-content { min-width: 0; }
+    .page-title button { display: block; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+    .page-title button:focus-visible { outline: 1px solid var(--soft); outline-offset: 4px; }
+    .page-title h1 button { cursor: default; transition: color .35s ease; }
+    .is-past h1 button { color: rgba(236, 234, 230, .38); cursor: pointer; }
+    .is-past h1 button:hover { color: rgba(236, 234, 230, .75); }
+
+    .page-title .to-past {
+      position: relative;
+      margin-top: clamp(1.25rem, 3vh, 1.75rem); padding: .4rem 0;
+      font-size: .72rem; font-weight: 400; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--muted);
+      transition: color .25s ease;
+    }
+    .to-past::before { content: ""; position: absolute; inset: -.6rem -.75rem; }   /* a bigger area to click and tap */
+    .to-past::after { content: ""; position: absolute; left: 0; right: .28em; bottom: 0; height: 1px; background: currentColor; opacity: .4; transition: opacity .25s ease; }
+    .to-past:hover, .is-past .to-past { color: var(--text); }
+    .to-past:hover::after, .is-past .to-past::after { opacity: 1; }
+
+    .prose { margin-top: clamp(1.75rem, 4.5vh, 2.75rem); }
+    .js .past { display: none; }
+    .js .is-past .past { display: block; }
+    .js .is-past #now { display: none; }
+    .switched #now, .switched .past { animation: rise .7s var(--ease) both; }
+
+    /* ---------- Past concerts: small rows ---------- */
+    .past { container-type: inline-size; max-width: 46rem; margin-top: clamp(1.75rem, 4.5vh, 2.75rem); font-size: .92rem; line-height: 1.4; }
+    .past ol, .next ol { list-style: none; }
+    .past h2 { padding: 1.5rem 0 .3rem; font: inherit; color: var(--muted); }
+    .past .year:first-child h2 { padding-top: 0; }
+    .past .show {
+      display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; column-gap: .9rem; row-gap: .1rem; align-items: baseline;
+      padding: .72rem 0;
+      border-bottom: 1px solid rgba(236, 234, 230, .1);
+      color: var(--soft);
+    }
+    .past time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .past .show-venue { grid-column: 2 / -1; }
+    .past .show-city { grid-column: 2; }
+    .past .show-what { grid-column: 3; text-align: right; }
+    .past .show-city, .past .show-what { color: var(--muted); }
+    /* where there is room: everything on one line, the year beside its concerts */
+    @container (min-width: 610px) {
+      .past .year { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); }
+      .past h2, .past .year:first-child h2 { padding: .72rem 0; }
+      .past .show { grid-template-columns: 4.1rem minmax(0, 1fr) 5.9rem 12.2rem; }
+      .past .show-venue, .past .show-city, .past .show-what { grid-column: auto; }
+      .past .show-city { color: inherit; }
+    }
+    /* the one under the mouse stays bright, the others step back */
+    @media (hover: hover) {
+      .past .show > * { transition: opacity .3s ease, color .3s ease; }
+      .past:has(.show:hover) .show > * { opacity: .38; }
+      .past:has(.show:hover) .show:hover > * { opacity: 1; color: var(--text); }
+    }
+
+    /* ---------- New concerts: big rows with the year beside them (not used until there are dates) ---------- */
+    .next { max-width: 46rem; margin-top: clamp(1.75rem, 4.5vh, 2.75rem); }
+    .next .year { display: grid; grid-template-columns: clamp(6.75rem, 11.5vw, 10rem) minmax(0, 1fr); }
+    .next .year + .year { margin-top: clamp(2.25rem, 5vh, 3.25rem); }
+    .next h2 { margin-left: -.045em; padding-top: 1.02rem; font-weight: 300; font-size: clamp(2.5rem, 3.9vw, 3.5rem); line-height: 1; letter-spacing: -.02em; }
+    .next ol { border-bottom: 1px solid rgba(236, 234, 230, .12); }
+    .next .show {
+      display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) auto; gap: .15rem 1rem; align-items: baseline;
+      padding: 1.05rem 0 1.15rem;
+      border-top: 1px solid rgba(236, 234, 230, .12);
+      line-height: 1.5;
+    }
+    .next time { color: var(--muted); white-space: nowrap; }
+    .next .show-venue { font-size: clamp(1.15rem, 1.5vw, 1.3rem); line-height: 1.4; }
+    .next .show-city { color: var(--soft); text-align: right; white-space: nowrap; }
+    .next .show-what { grid-column: 2; color: var(--muted); }
+    .next .show-tickets { grid-column: 3; text-align: right; }
+    .next a { color: var(--text); text-decoration-color: rgba(236, 234, 230, .35); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+    .next a:hover, .next a:focus-visible { text-decoration-color: var(--text); }
+
+    /* phones and tablets: the title stays where it is, whether the page below is short or long */
+    @media (max-width: 860px) { .split { grid-template-rows: auto 1fr; } }
+    @media (max-width: 560px) {
+      .page-title .to-past { font-size: .68rem; letter-spacing: .18em; }
+      .to-past::after { right: .18em; }
+      .next .year { grid-template-columns: 1fr; }
+      .next h2 { padding: 0 0 .8rem; font-size: 2.6rem; }
+      .next .show { grid-template-columns: 4.1rem minmax(0, 1fr) auto; column-gap: .75rem; }
+    }
+  </style>
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -81,15 +170,66 @@
       <img src="images/live.jpg" srcset="images/small/live.jpg 1400w, images/live.jpg 2000w" sizes="(max-width: 860px) max(100vw, 93vh), max(50vw, 150vh)" alt="Bartosz Lasecki beside a rack of analog synthesizers in his studio" width="2000" height="1333" fetchpriority="high">
     </div>
 
-    <div class="split-content">
+    <div class="split-content" id="live">
       <header class="page-title">
-        <h1 class="optical-l">Live</h1>
+        <h1 class="optical-l"><button type="button" class="to-now" aria-pressed="true">Live</button></h1>
+        <button type="button" class="to-past" aria-pressed="false" aria-controls="past-concerts" aria-label="Past concerts">Past</button>
       </header>
 
-      <!-- When there are concerts, replace these two lines with the dates. -->
-      <main class="prose">
-        <p class="lead">No concerts at the moment.</p>
-        <p>A live show is in the works. Join the <a class="to-signup" href="#site-footer">mailing list</a> to hear when there are dates.</p>
+      <main>
+        <!-- Current view. When there are concerts, replace this whole block with one like this (one li per concert):
+        <div class="next" id="now">
+          <div class="year">
+            <h2>2027</h2>
+            <ol>
+              <li class="show"><time datetime="2027-03-20">Mar 20</time><span class="show-venue">Venue</span><span class="show-city">City</span><span class="show-what">With whom, or what</span><span class="show-tickets"><a href="https://...">Tickets</a></span></li>
+            </ol>
+          </div>
+        </div>
+        -->
+        <div class="prose" id="now">
+          <p class="lead">No concerts at the moment.</p>
+          <p>A live show is in the works. Join the <a class="to-signup" href="#site-footer">mailing list</a> to hear when there are dates.</p>
+        </div>
+
+        <!-- Past concerts; where each date comes from: .claude/concerts.md -->
+        <section class="past" id="past-concerts" aria-label="Past concerts">
+        <div class="year">
+          <h2>2019</h2>
+          <ol>
+            <li class="show"><time datetime="2019-10-06">Oct 6</time><span class="show-venue">Knitting Factory</span><span class="show-city">Brooklyn</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-09-26">Sep 26</time><span class="show-venue">DROM</span><span class="show-city">New York</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-09-21">Sep 21</time><span class="show-venue">Otto’s Shrunken Head</span><span class="show-city">New York</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-07-13">Jul 13</time><span class="show-venue">Pete’s Candy Store</span><span class="show-city">Brooklyn</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-07-03">Jul 3</time><span class="show-venue">Gantry Park Landing</span><span class="show-city">Queens</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-06-06">Jun 6</time><span class="show-venue">Pete’s Candy Store</span><span class="show-city">Brooklyn</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-05-18">May 18</time><span class="show-venue">The Parkside Lounge</span><span class="show-city">New York</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-04-01">Apr 1</time><span class="show-venue">Muchmore’s</span><span class="show-city">Brooklyn</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2019-02-16">Feb 16</time><span class="show-venue">Tishman Auditorium</span><span class="show-city">New York</span><span class="show-what">Premiere of “Loopy Tangerine”</span></li>
+          </ol>
+        </div>
+        <div class="year">
+          <h2>2018</h2>
+          <ol>
+            <li class="show"><time datetime="2018-11-02">Nov 2</time><span class="show-venue">Symphony Space</span><span class="show-city">New York</span><span class="show-what">Premiere of “Smear”</span></li>
+            <li class="show"><time datetime="2018-03-31">Mar 31</time><span class="show-venue">Bar Thalia</span><span class="show-city">New York</span><span class="show-what">somuchso</span></li>
+          </ol>
+        </div>
+        <div class="year">
+          <h2>2017</h2>
+          <ol>
+            <li class="show"><time datetime="2017-06-24">Jun 24</time><span class="show-venue">Associated Polish Home</span><span class="show-city">Philadelphia</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2017-03-29">Mar 29</time><span class="show-venue">Gemini &amp; Scorpio Loft</span><span class="show-city">Brooklyn</span><span class="show-what">somuchso</span></li>
+          </ol>
+        </div>
+        <div class="year">
+          <h2>2016</h2>
+          <ol>
+            <li class="show"><time datetime="2016-11-08">Nov 8</time><span class="show-venue">Unit J</span><span class="show-city">Brooklyn</span><span class="show-what">somuchso</span></li>
+            <li class="show"><time datetime="2016-08-20">Aug 20</time><span class="show-venue">Piwnica u Dziadka</span><span class="show-city">Philadelphia</span><span class="show-what">somuchso</span></li>
+          </ol>
+        </div>
+        </section>
       </main>
     </div>
   </div>
@@ -101,8 +241,26 @@
   <script src="footer.js?v=15"></script>
 
   <script>
+    // "Live" shows the current page, "Past" the old concerts. bartoszlasecki.com/live#past opens them right away.
+    (() => {
+      const page = document.getElementById("live"), live = page.querySelector(".to-now"), past = page.querySelector(".to-past");
+      const show = (old) => {
+        page.classList.toggle("is-past", old);
+        live.setAttribute("aria-pressed", !old);
+        past.setAttribute("aria-pressed", old);
+      };
+      const go = (old) => {
+        page.classList.add("switched");
+        show(old);
+        history.replaceState(null, "", location.pathname + location.search + (old ? "#past" : ""));
+      };
+      live.addEventListener("click", () => { if (page.classList.contains("is-past")) go(false); });
+      past.addEventListener("click", () => go(!page.classList.contains("is-past")));
+      if (location.hash === "#past") show(true);
+    })();
+
     // "mailing list" goes down to the signup in the footer, ready to type in
-    document.querySelector(".to-signup").addEventListener("click", (e) => {
+    document.querySelector(".to-signup")?.addEventListener("click", (e) => {
       const input = document.querySelector(".signup input");
       if (!input) return;
       e.preventDefault();
