@@ -46,6 +46,10 @@ html {
 
 a { color: inherit; }
 
+/* <picture> only offers a smaller file of the same image; the layout treats the image as if it stood alone */
+picture { display: contents; }
+picture source { display: none; }   /* otherwise it would count as an extra item in a grid */
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
