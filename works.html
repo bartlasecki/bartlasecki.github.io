@@ -132,6 +132,15 @@
           "Bronze Telly Award 2026, General – Narrative (Film & Shorts)",
           "Bronze Telly Award 2026, General – Drama (Film & Shorts)"
         ],
+        "trailer": {
+          "@type": "VideoObject",
+          "name": "Americano (official trailer)",
+          "description": "Trailer for Deny Gallagher’s feature film Americano, with a score by Bartosz Lasecki.",
+          "thumbnailUrl": "https://bartoszlasecki.com/images/works/still-americano.jpg",
+          "uploadDate": "2025-10-02T15:00:52-07:00",
+          "duration": "PT1M50S",
+          "embedUrl": "https://www.youtube.com/embed/busqxzVPZds"
+        },
         "sameAs": "https://www.imdb.com/title/tt31023590/"
       },
       {
@@ -415,7 +424,7 @@
 
   <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=46">
+  <link rel="stylesheet" href="style.css?v=47">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -522,24 +531,38 @@
       </ul>
     </section>
 
-    <!-- ===== Film scores ===== -->
+    <!-- ===== Film scores: Americano on top (the trailer plays in the pop-up player), then the shorts ===== -->
     <section class="works-section reveal" id="film">
       <header class="section-head"><h2>Film Scores</h2></header>
-      <ul class="grid grid--posters">
-        <li><a class="card" href="https://www.imdb.com/title/tt31023590/" target="_blank" rel="noopener">
-          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-americano-480.avif 480w, images/avif/film-americano-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px"><img src="images/works/film-americano.jpg" alt="Poster for the film Americano" srcset="images/works/small/film-americano.jpg 480w, images/works/film-americano.jpg 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px" width="700" height="911" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
-          <span class="card-title">Americano</span><span class="card-meta">2024 &middot; 1h 15m</span></a></li>
+
+      <div class="featured featured--film" data-count="Americano">
+        <a class="film-still" href="https://www.youtube.com/watch?v=busqxzVPZds" target="_blank" rel="noopener" data-video="busqxzVPZds" data-title="Americano, trailer" aria-label="Play the trailer for Americano">
+          <picture><source type="image/avif" srcset="images/avif/still-americano-800.avif 800w, images/avif/still-americano-1280.avif 1280w" sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1440px) 52vw, 800px"><img src="images/works/still-americano.jpg" alt="Still from the film Americano: a conversation at the counter of the coffee shop" srcset="images/works/small/still-americano.jpg 800w, images/works/still-americano.jpg 1280w" sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1440px) 52vw, 800px" width="1280" height="688" loading="lazy" decoding="async"></picture>
+          <span class="play" aria-hidden="true"></span>
+        </a>
+        <div class="featured-text">
+          <p class="card-meta">2024 &middot; Feature film &middot; 1h 15m</p>
+          <h3 class="featured-title">Americano</h3>
+          <p class="featured-blurb">Bart’s score for Deny Gallagher’s feature film, a coming-of-age story set in a family coffee shop. It screened at the 2024 Toronto International Film Festival and won three Telly Awards in 2026, one of them Silver.</p>
+          <p class="pill-row">
+            <a class="pill-link" href="https://www.youtube.com/watch?v=busqxzVPZds" target="_blank" rel="noopener" data-video="busqxzVPZds" data-title="Americano, trailer" aria-label="Play the trailer for Americano">Trailer</a>
+            <a class="pill-link" href="https://www.imdb.com/title/tt31023590/" target="_blank" rel="noopener" aria-label="Americano on IMDb">IMDb <span aria-hidden="true">&#8599;</span></a>
+          </p>
+        </div>
+      </div>
+
+      <ul class="grid grid--shorts">
         <li><a class="card" href="https://www.imdb.com/title/tt11131242/" target="_blank" rel="noopener">
-          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-dream-of-a-lost-earring-480.avif 480w, images/avif/film-dream-of-a-lost-earring-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px"><img src="images/works/film-dream-of-a-lost-earring.jpg" alt="Poster for the film Dream of a Lost Earring" srcset="images/works/small/film-dream-of-a-lost-earring.jpg 480w, images/works/film-dream-of-a-lost-earring.jpg 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px" width="700" height="980" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
+          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-dream-of-a-lost-earring-480.avif 480w, images/avif/film-dream-of-a-lost-earring-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px"><img src="images/works/film-dream-of-a-lost-earring.jpg" alt="Poster for the film Dream of a Lost Earring" srcset="images/works/small/film-dream-of-a-lost-earring.jpg 480w, images/works/film-dream-of-a-lost-earring.jpg 700w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px" width="700" height="980" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
           <span class="card-title">Dream of a Lost Earring</span><span class="card-meta">2020</span></a></li>
         <li><a class="card" href="https://www.imdb.com/title/tt9893192/" target="_blank" rel="noopener">
-          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-the-power-of-termination-480.avif 480w, images/avif/film-the-power-of-termination-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px"><img src="images/works/film-the-power-of-termination.jpg" alt="Poster for the film The Power of Termination" srcset="images/works/small/film-the-power-of-termination.jpg 480w, images/works/film-the-power-of-termination.jpg 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px" width="700" height="990" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
+          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-the-power-of-termination-480.avif 480w, images/avif/film-the-power-of-termination-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px"><img src="images/works/film-the-power-of-termination.jpg" alt="Poster for the film The Power of Termination" srcset="images/works/small/film-the-power-of-termination.jpg 480w, images/works/film-the-power-of-termination.jpg 700w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px" width="700" height="990" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
           <span class="card-title">The Power of Termination</span><span class="card-meta">2019</span></a></li>
         <li><a class="card" href="https://www.imdb.com/title/tt8483346/" target="_blank" rel="noopener">
-          <span class="card-media card-media--poster card-media--contain"><picture><source type="image/avif" srcset="images/avif/film-winter-cabin-480.avif 480w, images/avif/film-winter-cabin-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px"><img src="images/works/film-winter-cabin.jpg" alt="Poster for the film Winter Cabin" srcset="images/works/small/film-winter-cabin.jpg 480w, images/works/film-winter-cabin.jpg 1050w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px" width="1050" height="803" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
+          <span class="card-media card-media--poster card-media--contain"><picture><source type="image/avif" srcset="images/avif/film-winter-cabin-480.avif 480w, images/avif/film-winter-cabin-700.avif 700w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px"><img src="images/works/film-winter-cabin.jpg" alt="Poster for the film Winter Cabin" srcset="images/works/small/film-winter-cabin.jpg 480w, images/works/film-winter-cabin.jpg 1050w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px" width="1050" height="803" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
           <span class="card-title">Winter Cabin</span><span class="card-meta">2018 &middot; 11m</span></a></li>
         <li><a class="card" href="https://www.imdb.com/title/tt7478782/" target="_blank" rel="noopener">
-          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-devour-me-480.avif 480w, images/avif/film-devour-me-691.avif 691w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px"><img src="images/works/film-devour-me.jpg" alt="Poster for the film Devour Me" srcset="images/works/small/film-devour-me.jpg 480w, images/works/film-devour-me.jpg 691w" sizes="(max-width: 640px) 46vw, (max-width: 1000px) 31vw, (max-width: 1440px) 18vw, 270px" width="691" height="1050" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
+          <span class="card-media card-media--poster"><picture><source type="image/avif" srcset="images/avif/film-devour-me-480.avif 480w, images/avif/film-devour-me-691.avif 691w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px"><img src="images/works/film-devour-me.jpg" alt="Poster for the film Devour Me" srcset="images/works/small/film-devour-me.jpg 480w, images/works/film-devour-me.jpg 691w" sizes="(max-width: 640px) 46vw, (max-width: 1440px) 23vw, 340px" width="691" height="1050" loading="lazy" decoding="async"></picture><span class="card-action">IMDb &#8599;</span></span>
           <span class="card-title">Devour Me</span><span class="card-meta">2018 &middot; 16m</span></a></li>
       </ul>
     </section>

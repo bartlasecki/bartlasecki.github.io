@@ -548,6 +548,30 @@ section[id] { scroll-margin-top: 2rem; }
 }
 .pill-row .pill-link { margin-top: 0; }
 
+/* Film Scores: Americano like the album, but with a wide still that plays the trailer */
+.featured--film { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+.film-still {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0f1014;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
+}
+
+.film-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease);
+}
+
+.film-still:hover img,
+.film-still:focus-visible img { transform: scale(1.03); }
+
 /* Section headings: thin rule with the title under it */
 .works-section { margin-top: clamp(4.5rem, 12vh, 8rem); }
 .works-index + .works-section { margin-top: clamp(3rem, 8vh, 5rem); }
@@ -575,19 +599,18 @@ section[id] { scroll-margin-top: 2rem; }
   gap: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1rem, 2.2vw, 1.75rem);
 }
 
-/* fixed column counts so rows come out even: 6 singles = 2 rows of 3, 5 posters = 1 row */
+/* fixed column counts so rows come out even: 6 singles = 2 rows of 3, 4 short films = 1 row */
 .grid--covers  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid--posters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid--shorts  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid--videos  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 @media (max-width: 1000px) {
-  .grid--posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid--videos  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
   .grid--covers,
-  .grid--posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid--videos  { grid-template-columns: 1fr; }
 }
 
@@ -666,7 +689,9 @@ section[id] { scroll-margin-top: 2rem; }
 }
 
 .card:hover .play,
-.card:focus-visible .play { transform: scale(1.08); background: rgba(255, 255, 255, .14); border-color: #fff; }
+.card:focus-visible .play,
+.film-still:hover .play,
+.film-still:focus-visible .play { transform: scale(1.08); background: rgba(255, 255, 255, .14); border-color: #fff; }
 
 .card-title {
   display: block;
@@ -756,7 +781,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-close:focus-visible { border-color: var(--text); background: rgba(255, 255, 255, .08); }
 
 @media (max-width: 760px) {
-  .featured { grid-template-columns: 1fr; }
+  .featured,
+  .featured--film { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
